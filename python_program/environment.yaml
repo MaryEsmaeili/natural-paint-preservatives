@@ -1,0 +1,11 @@
+name: paint
+channels:
+  - conda-forge
+dependencies:
+  - pandas
+  - numpy
+  - plotly
+  - dash
+  - requests
+  - pyyaml
+  - pip
