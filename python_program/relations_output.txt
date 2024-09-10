@@ -1,0 +1,110 @@
+Subject	Object	Score	Overlap
+CXCR3	CXCR5	1035	171
+CXCR3	CCL1	242	22
+CXCR3	CCL17	272	54
+CXCR3	CCL19	172	36
+CXCR3	CCL20	165	56
+CXCR3	CCL21	231	49
+CXCR3	CCL22	228	44
+CXCR3	CCL25	255	16
+CXCR3	CCL27	233	13
+CXCR3	CCL3	186	84
+CXCR3	CCL5	146	236
+CXCR3	CCL8	196	25
+CXCR3	CXCL10	832	1191
+CXCR3	CXCL11	2077	433
+CXCR3	CXCL13	163	42
+CXCR3	CX3CL1	118	23
+CXCR3	CXCL12	139	122
+CXCR3	SELL	165	70
+CXCR3	TBX21	244	114
+CXCR3	CD27	178	60
+CXCR3	CNOT6	1268	66
+CXCR3	ACKR2	829	56
+CXCR3	CCR1	640	154
+CXCR3	CCR2	322	222
+CXCR3	CCR3	853	201
+CXCR3	CCR4	1127	411
+CXCR3	CCR5	476	631
+CXCR3	CCR6	1133	312
+CXCR3	CCR7	421	257
+CXCR3	CCR8	1056	68
+CXCR3	CCR9	543	55
+CXCR3	XCR1	502	13
+CXCR3	CXCL16	283	34
+CXCR3	CXCR6	955	81
+CXCR3	CD69	128	88
+CXCR3	ACKR3	410	57
+CXCR3	CX3CR1	224	62
+CXCR3	CXCR4	200	358
+CXCR3	CCR10	975	51
+CXCR3	CXCR3	7301	3424
+CXCR3	ICOS	110	28
+CXCR3	IL7R	118	40
+CXCR3	CXCR1	560	105
+CXCR3	CXCR2	315	123
+CXCR3	ITGA4	152	25
+CXCR3	ITGAE	134	25
+CXCR3	KLRB1	155	18
+CXCR3	KLRG1	237	15
+CXCR3	CXCL9	1424	507
+CXCR3	PF4	213	63
+CXCR3	PF4V1	1552	17
+CXCR3	NBI74330	6936	19
+CXCR3	CD127	159	39
+CXCR3	TAK779	782	15
+CXCR3	AMG487	6279	43
+parkinson's disease	thiJ	102	18
+parkinson's disease	RIT2	132	29
+parkinson's disease	VPS35	115	201
+parkinson's disease	FBXO7	127	78
+parkinson's disease	DNAJC6	106	43
+parkinson's disease	TMEM230	167	27
+parkinson's disease	PARK7	108	408
+parkinson's disease	RAB39B	107	32
+parkinson's disease	LRRK2	181	2655
+parkinson's disease	SYT11	112	23
+parkinson's disease	CHCHD2	118	81
+parkinson's disease	ZNF746	134	21
+parkinson's disease	PDSS2	136	95
+parkinson's disease	VPS13C	105	37
+parkinson's disease	CDNF	127	79
+parkinson's disease	TMEM175	147	46
+parkinson's disease	ATP13A2	139	215
+parkinson's disease	DNAJC13	129	31
+parkinson's disease	GBA	118	26
+parkinson's disease	PRKN	132	1641
+parkinson's disease	RAB29	151	28
+parkinson's disease	nigrostriatal pathway	115	882
+parkinson's disease	KW6002	114	183
+parkinson's disease	ACP103	119	183
+parkinson's disease	SND919CL2	105	761
+parkinson's disease	GSK2578215	175	12
+parkinson's disease	EMD1195686	157	210
+parkinson's disease	OR611	138	468
+parkinson's disease	SPM962	126	343
+parkinson's disease	TVP1012	133	469
+parkinson's disease	SLV308	192	15
+parkinson's disease	U98528	105	780
+parkinson's disease	MK3814	107	37
+parkinson's disease	synucleinopathy	147	2581
+parkinson's disease	parkinson's disease 15	114	19
+parkinson's disease	kufor rakeb syndrome	111	53
+parkinson's disease	late onset parkinson's disease	204	220
+parkinson's disease	juvenile onset parkinson's disease	204	21
+parkinson's disease	early onset parkinson's disease	204	663
+parkinson's disease	parkinson's disease 3	191	28
+parkinson's disease	secondary parkinson disease	131	128
+parkinson's disease	parkinson's disease	204	122316
+parkinson's disease	multiple system atrophy	102	2781
+parkinson's disease	REM sleep behavior disorder	110	955
+parkinson's disease	hypomimic face	115	87
+parkinson's disease	bradykinesia	143	3066
+parkinson's disease	resting tremor	133	1496
+parkinson's disease	pill rolling tremor	139	15
+parkinson's disease	punding	169	160
+parkinson's disease	freezing of gait	183	1501
+parkinson's disease	lewy bodies	122	5959
+parkinson's disease	camptocormia	101	195
+parkinson's disease	vascular Parkinsonism	132	248
+parkinson's disease	dopa	102	12692
