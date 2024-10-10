@@ -1,9 +1,8 @@
 {
-    "api_key": "",
-    "url": "http://www.tenwisedev.nl:6001/mlquery/",
-    "refer_url": "https://apimlqv2.tenwiseservice.nl/",
+    "api_key": "REDACTED",
+    "base_url": "https://apidev.tenwisedev.nl/api/mlquery/",
+    "refer_url": "https://apidev.tenwisedev.nl/api/mlquery/",
     "concepts_str": "HGNC:4540,TWDIS_06685",
     "ids" : ["HGNC:4540","TWDIS_06685"],
     "output_file_path" : "relations_output.txt"
-
 }
