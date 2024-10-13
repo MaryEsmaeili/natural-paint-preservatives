@@ -2,9 +2,12 @@
 __pycache__/
 *.py[cod]
 *$py.class
-files
+=======
+
 # C extensions
 *.so
+files/
+>>>>>>> 7b1faa7 (Added the filteration)
 # Distribution / packaging
 .Python
 build/
