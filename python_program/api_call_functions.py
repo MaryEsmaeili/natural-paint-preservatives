@@ -48,7 +48,7 @@ def get_concept_search(session, url, api_key, search_item):
 def post_refset_concepts(session, url, payload, pmids):
     payload['pmids'] = ",".join(pmids)
     pmid2concept = session.post(url, "refset/concepts/", payload)
-    print(pmid2concept.status_code)
+    # print(pmid2concept.status_code)
     js_result = pmid2concept.json()
     concept_result = js_result['result']['pmid2concept'].values()
     return concept_result
@@ -70,8 +70,8 @@ def post_refset_concepts(session, url, payload, pmids):
         concept_result = js_result['result']['pmid2concept'].values()
         return concept_result
     except ValueError as e:
-        print(f"Error decoding JSON: {e}")
-        print(f"Response Content: {pmid2concept_response.text}")
+        # print(f"Error decoding JSON: {e}")
+        # print(f"Response Content: {pmid2concept_response.text}")
         return None
 
 
@@ -80,7 +80,7 @@ def get_refset_concepts(session, url, api_key, pmids):
         'pmids': ",".join(pmids),
         'apikey': api_key
     }
-    print(params['pmids'])
+    # print(params['pmids'])
     results = session.get(url + "refset/concepts/", params=params)
     js_result = results.json()
     concept_result = js_result['result']['pmid2concept'].values()
@@ -93,7 +93,7 @@ def get_ceonceptset_relation(session, url, payload, concepts_str, object_str=Non
 
     payload['concept_ids_subject'] = ','.join(concepts_str)
     payload['concept_ids_target'] = ','.join(object_str)
-    print(payload['concept_ids_subject'], payload['concept_ids_target'])
+    # print(payload['concept_ids_subject'], payload['concept_ids_target'])
     results = session.post(url + "conceptset/relations/", payload)
 
     relation = results.json()['result']["relations"]
