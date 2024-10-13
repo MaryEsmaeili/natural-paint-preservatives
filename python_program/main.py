@@ -30,7 +30,7 @@ if __name__ == '__main__':
     
     added_concept_id =['ANTIM_0001', 'ANTIM_0002', 'ANTIM_0003', 'ANTIM_0004', 'ANTIM_0005', 'ANTIM_0006', 'ANTIM_0007', 'ANTIM_0008', 'ANTIM_0009']
     
-    new_search_word = ["antimicrobic", "anti-microbial", "antibiotic", "microbicidal", "biocidal", "fungicidal agent", "antimicrobial agents", "antimicrobial compounds", "natural antimicrobials", "food preservatives", "antifungal agents", "cosmetic preservatives", "pharmaceutical preservatives"]
+    new_search_word = ["antimicrobic", "anti-microbial", "antibiotic", "microbicidal", "biocidal", "fungicidal agent", "antimicrobial agents", "antimicrobial compounds", "natural antimicrobials", "antifungal agents"]
     keyword_2_pmids = []
     for word in new_search_word:
         keyword_2_pmids.extend(get_refset_free_search_pmids(session,url,api_key,word))
@@ -45,23 +45,44 @@ if __name__ == '__main__':
         chunk_data = keyword_2_pmids[i:i + chunk_size]
         pmids_2_concepts = get_refset_concepts(session, url, api_key,chunk_data)
         concept_ids.update(sum(pmids_2_concepts, []))
-    
-    with open('concept_id_new.txt','w') as file:
-        file.write(",".join(concept_ids))
+
+    #ADDED the concept id witht he newly added concept id to the database
     concept_ids.update(added_concept_id)
-    conceptset_rel = get_ceonceptset_relation(session,url, payload, concept_ids, interested_list)
+    # PATTERN = ['TOOLC:', '^TAX_', ' ^HGNC:' , '^BACG_', '^TWFOOD_', '^TWCELL_',  '^PATH_',  '^TWDIS_']
+    # PATTERN = r'\bTOOLC:'| 'TAX_\d+' | 'HGNC:_\d+' | 'BACG_'| 'TWFOOD_'| 'TWCELL_'| 'PATH_' | 'TWDIS_\b'
+    #Remove all drugs and food item from the search
+    PATTERN = r'\bTOOLC:\d+\b|\bTAX_\d+\b|\bHGNC:\d+\b|\bBACG_\d+\b|\bTWFOOD_\d+\b|\bTWCELL_\d+\b|\bPATH_\d+\b|\bTWDIS_\d+\b|\bTWRWO_\d+\b'
+    remove_set = set()
+    remove_set = {id for id in concept_ids if re.search(PATTERN, id)}
+
+    # for id in concept_ids:
+    #     for pat in PATTERN:
+    #         match = re.search(pat, id)
+    #         if match:
+    #            remove_set.add(id)
+    # print(len(remove_set))
+    # print(remove_set)
+    # print(concept_ids)
+    filtered_set = concept_ids - remove_set
+    # print(len(filtered_set))
+    # with open('new_id.txt','w') as file:
+    #     file.write(",\n".join(filtered_set))
+    # print(concept_ids)
+    #Calling the concept set relation api to get the compound list which has relation with the interested list
+    conceptset_rel = get_ceonceptset_relation(session,url, payload, filtered_set, interested_list)
 
     my_rel_list = sorted(conceptset_rel, key=lambda k: k['score'], reverse=True)
     object_ids = {x['object']: 1 for x in my_rel_list}
     ids = list(concept_ids) + list(object_ids.keys())
     my_annot_list = get_annotation(session, url, payload, ids)
-    write_annotation('annot_relation_result_latest.csv',  my_rel_list, my_annot_list)
+    write_annotation('annot_relation_result_latest2.csv',  my_rel_list, my_annot_list)
     
+    #IGNORE this code for not
     # evidence = get_evidence(session,url,payload,object_ids,interested_list)
     # with open('evidence.csv','w')as file:
     #     file.write(",".join(evidence))
     
-    enrichment = post_enrichment(session, url, payload, concept_ids, interested_list)
+    # enrichment = post_enrichment(session, url, payload, concept_ids, interested_list)
     # # print(enrichment)
     # significant_ids = set()
     # for key, values in enrichment.items():
