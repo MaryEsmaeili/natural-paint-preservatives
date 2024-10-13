@@ -46,11 +46,10 @@ if __name__ == '__main__':
         pmids_2_concepts = get_refset_concepts(session, url, api_key,chunk_data)
         concept_ids.update(sum(pmids_2_concepts, []))
 
-    #ADDED the concept id witht he newly added concept id to the database
+    # Added the concept ids with the newly added concept id from the database
     concept_ids.update(added_concept_id)
     # PATTERN = ['TOOLC:', '^TAX_', ' ^HGNC:' , '^BACG_', '^TWFOOD_', '^TWCELL_',  '^PATH_',  '^TWDIS_']
     # PATTERN = r'\bTOOLC:'| 'TAX_\d+' | 'HGNC:_\d+' | 'BACG_'| 'TWFOOD_'| 'TWCELL_'| 'PATH_' | 'TWDIS_\b'
-    #Remove all drugs and food item from the search
     PATTERN = r'\bTOOLC:\d+\b|\bTAX_\d+\b|\bHGNC:\d+\b|\bBACG_\d+\b|\bTWFOOD_\d+\b|\bTWCELL_\d+\b|\bPATH_\d+\b|\bTWDIS_\d+\b|\bTWRWO_\d+\b'
     remove_set = set()
     remove_set = {id for id in concept_ids if re.search(PATTERN, id)}
@@ -64,11 +63,10 @@ if __name__ == '__main__':
     # print(remove_set)
     # print(concept_ids)
     filtered_set = concept_ids - remove_set
-    # print(len(filtered_set))
-    # with open('new_id.txt','w') as file:
-    #     file.write(",\n".join(filtered_set))
+    print(len(filtered_set))
+    with open('new_id.txt','w') as file:
+        file.write(",\n".join(filtered_set))
     # print(concept_ids)
-    #Calling the concept set relation api to get the compound list which has relation with the interested list
     conceptset_rel = get_ceonceptset_relation(session,url, payload, filtered_set, interested_list)
 
     my_rel_list = sorted(conceptset_rel, key=lambda k: k['score'], reverse=True)
@@ -77,7 +75,7 @@ if __name__ == '__main__':
     my_annot_list = get_annotation(session, url, payload, ids)
     write_annotation('annot_relation_result_latest2.csv',  my_rel_list, my_annot_list)
     
-    #IGNORE this code for not
+    #Ignore this for now:
     # evidence = get_evidence(session,url,payload,object_ids,interested_list)
     # with open('evidence.csv','w')as file:
     #     file.write(",".join(evidence))

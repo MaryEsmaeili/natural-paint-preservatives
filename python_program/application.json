@@ -1,5 +1,5 @@
 {
-    "api_key": "",
+    "api_key": "REDACTED",
     "base_url": "https://apidev.tenwisedev.nl/api/mlquery/",
     "refer_url": "https://apidev.tenwisedev.nl/api/mlquery/",
     "concepts_str": "HGNC:4540,TWDIS_06685",
