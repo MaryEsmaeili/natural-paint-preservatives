@@ -7,7 +7,7 @@ from tqdm import tqdm
 ssl._create_default_https_context = ssl._create_unverified_context
 
 # Load the CSV file with the correct delimiter
-file_path = 'annot_relation_result_latest2.csv'
+file_path = 'annot_relation_result_concepset_relation.csv'
 compounds_df = pd.read_csv(file_path, delimiter='\t')
 
 # Check the first few rows and the columns to verify the CSV is read correctly
@@ -39,12 +39,12 @@ compounds_df['Boiling Point'] = None
 for idx, compound in tqdm(compounds_df.iterrows(), total=len(compounds_df), desc="Fetching Properties"):
     compound_name = compound['Subject Name']  # Ensure the column name is correct
     mol_weight, logp, boiling_point = get_compound_properties(compound_name)
-    
-    compounds_df.at[idx, 'Molecular Weight'] = mol_weight
-    compounds_df.at[idx, 'logP (Solubility)'] = logp
-    compounds_df.at[idx, 'Boiling Point'] = boiling_point
+    if mol_weight is not None and float(mol_weight) <= 1000.00:
+        compounds_df.at[idx, 'Molecular Weight'] = mol_weight
+        compounds_df.at[idx, 'logP (Solubility)'] = logp
+        compounds_df.at[idx, 'Boiling Point'] = boiling_point
 
 # Save the enriched data into a new CSV file
-compounds_df.to_csv('natural_compounds_with_properties1.csv', index=False)
+compounds_df.to_csv('natural_compounds_with_properties_new.csv', index=False)
 
 print(compounds_df.head())  # Display the first few rows to verify
