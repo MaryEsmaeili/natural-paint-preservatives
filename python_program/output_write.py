@@ -24,7 +24,7 @@ def should_write_relation(rel):
     """Determine if a relation should be written to the file."""
     if re.search(PATTERN, rel['subject'], re.IGNORECASE):
         return False
-    elif rel['object'] in INTERESTED_LIST and ( rel['score'] <= 100 or rel['overlap'] <= 10) and (re.search(r'\bTAX_\d+\b',rel['object'],re.IGNORECASE)):
+    elif rel['object'] in INTERESTED_LIST and (re.search(r'\bTAX_\d+\b',rel['object'],re.IGNORECASE)):
         print(rel['object'])
         return True
     # elif :
@@ -50,6 +50,60 @@ def format_relation(rel, annotations):
             rel['object'],
             annotations[rel['subject']]['name'][0],
             annotations[rel['object']]['name'][0],
+            str(rel['score']),
+            str(rel['overlap']),
+        ])
+    except KeyError as e:
+        print(f"Missing key in annotations: {e}")
+        return ""
+
+def write_annottaion_2(file_path, relations, annotations):
+    
+    header = ['Subject', 'Object', 'Subject Name',
+              'Object Name', 'Score', 'Overlap']
+
+    try:
+        with open(file_path, 'w') as file:
+            file.write("\t".join(header) + "\n")
+
+            for rel in relations:
+                if should_write_relation2(rel) == True:
+                    line = format_relation2(rel, annotations)
+                    file.write(line + "\n")
+    except IOError as e:
+        print(f"Error writing to file: {e}")
+
+
+def should_write_relation2(rel):
+    """Determine if a relation should be written to the file."""
+    if re.search(PATTERN, rel['from'], re.IGNORECASE):
+        return False
+    elif rel['to'] in INTERESTED_LIST and (re.search(r'\bTAX_\d+\b',rel['to'],re.IGNORECASE)):
+        print(rel['to'])
+        return True
+    # elif :
+    #     return True
+    # elif rel['object'] in INTERESTED_LIST :
+    #     return True
+    elif rel['from'] == 'TWMET_01239':
+        return False
+    elif rel['to'] == 'TWMET_01239':
+        return False
+    elif rel['to'] == rel['to']:
+        return False
+    # elif:
+    #     return False
+
+    # return True
+
+def format_relation2(rel, annotations):
+    """Format a relation for writing to the file."""
+    try:
+        return "\t".join([
+            rel['from'],
+            rel['to'],
+            annotations[rel['from']]['name'][0],
+            annotations[rel['to']]['name'][0],
             str(rel['score']),
             str(rel['overlap']),
         ])
