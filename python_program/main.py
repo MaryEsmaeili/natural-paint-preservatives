@@ -54,6 +54,8 @@ if __name__ == '__main__':
     remove_set = set()
     remove_set = {id for id in concept_ids if re.search(PATTERN, id)}
 
+
+
     # for id in concept_ids:
     #     for pat in PATTERN:
     #         match = re.search(pat, id)
@@ -64,16 +66,52 @@ if __name__ == '__main__':
     # print(concept_ids)
     filtered_set = concept_ids - remove_set
     print(len(filtered_set))
-    with open('new_id.txt','w') as file:
-        file.write(",\n".join(filtered_set))
+    # with open('new_id.txt','w') as file:
+    #     file.write(",\n".join(filtered_set))
     # print(concept_ids)
-    conceptset_rel = get_ceonceptset_relation(session,url, payload, filtered_set, interested_list)
-
-    my_rel_list = sorted(conceptset_rel, key=lambda k: k['score'], reverse=True)
-    object_ids = {x['object']: 1 for x in my_rel_list}
+    
+    concepset_relation_list = []
+    for concept_l in list(filtered_set): 
+        # print(concept_l)
+        # break
+        concepset_relation_list.extend(get_conceptset_relation(session,url, payload, concept_l, interested_list))
+    
+    print(len(concepset_relation_list))
+    for i in concepset_relation_list:
+        with open('concept_relation.txt','w') as file:
+            file.write(str(i))
+        
+    # print(concept_ids)
+    # conceptset_rel = get_conceptset_relation(session,url, payload, filtered_set, interested_list)
+    concepset_relation_list = sorted(concepset_relation_list, key=lambda k: k['score'], reverse=True)
+    object_ids = {x['object']: 1 for x in concepset_relation_list}
+    ids = list(concept_ids) + list(object_ids.keys())
+    my_annot_list1 = get_annotation(session, url, payload, ids)
+    write_annotation('data/annot_relation_result_concepset_relation.csv',  concepset_relation_list, my_annot_list1)
+    
+    
+    #with-concept relation Api:
+    my_rel_list = []
+    for concept in filtered_set: 
+        my_rel_list.append(get_relation(session,url,payload, concept))
+    j = []
+    for i in my_rel_list:
+        for k in i:
+            j.append(i[k])
+    my_rel_list = sorted(j, key=lambda k: k['score'], reverse=True)
+    object_ids = {x['to']: 1 for x in my_rel_list}
     ids = list(concept_ids) + list(object_ids.keys())
     my_annot_list = get_annotation(session, url, payload, ids)
-    write_annotation('annot_relation_result_latest2.csv',  my_rel_list, my_annot_list)
+    write_annottaion_2('data/annot_relation_result_concept_relation.csv',  my_rel_list, my_annot_list)
+    
+
+    
+    
+    
+    
+    
+    
+    
     
     #Ignore this for now:
     # evidence = get_evidence(session,url,payload,object_ids,interested_list)

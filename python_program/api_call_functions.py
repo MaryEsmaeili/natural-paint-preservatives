@@ -1,9 +1,9 @@
 
-def get_relation(session, url, payload, concepts_str, object_str=None):
+def get_relation(session, url, payload, concepts_str):
     """Fetches the relations for the given concept IDs."""
 
-    payload['concept_ids_subject'] = concepts_str
-    payload['concept_ids_object'] = object_str
+    payload['concept_id'] = concepts_str
+    #payload['vocab_ids'] = ",".join(object_str)
 
     results = session.post(url + "concept/relations/", payload)
 
@@ -88,14 +88,21 @@ def get_refset_concepts(session, url, api_key, pmids):
     return concept_result
 
 
-def get_ceonceptset_relation(session, url, payload, concepts_str, object_str=None):
+def get_conceptset_relation(session, url, payload, concepts_str, object_str=None):
     """Fetches the relations for the given concept IDs."""
 
-    payload['concept_ids_subject'] = ','.join(concepts_str)
-    payload['concept_ids_target'] = ','.join(object_str)
+    if isinstance(concepts_str, list):
+        payload['concept_ids_subject'] = ','.join(concepts_str)
+    else:
+        payload['concept_ids_subject'] = concepts_str
+    if isinstance(concepts_str, list):
+        payload['concept_ids_target'] = ','.join(object_str)
+    else:
+        payload['concept_ids_target'] = object_str
+        
     # print(payload['concept_ids_subject'], payload['concept_ids_target'])
     results = session.post(url + "conceptset/relations/", payload)
-
+    # print(results.json())
     relation = results.json()['result']["relations"]
 
     return relation
