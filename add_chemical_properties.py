@@ -6,9 +6,13 @@ from tqdm import tqdm
 # Bypass SSL verification for testing
 ssl._create_default_https_context = ssl._create_unverified_context
 
-# Load the CSV file with the list of natural compounds
-file_path = 'natural_compounds.csv'
-compounds_df = pd.read_csv(file_path)
+# Load the CSV file with the correct delimiter
+file_path = 'annot_relation_result_concepset_relation.csv'
+compounds_df = pd.read_csv(file_path, delimiter='\t')
+
+# Check the first few rows and the columns to verify the CSV is read correctly
+print(compounds_df.head())
+print(compounds_df.columns)
 
 # Step 1: Function to retrieve multiple properties from PubChem
 def get_compound_properties(compound_name):
@@ -31,13 +35,14 @@ compounds_df['Molecular Weight'] = None
 compounds_df['logP (Solubility)'] = None
 compounds_df['Boiling Point'] = None
 
+# Step 3: Fetch properties for each 'Subject Name' (or 'Object Name')
 for idx, compound in tqdm(compounds_df.iterrows(), total=len(compounds_df), desc="Fetching Properties"):
-    compound_name = compound['Compound Name']
+    compound_name = compound['Subject Name']  # Ensure the column name is correct
     mol_weight, logp, boiling_point = get_compound_properties(compound_name)
-    
-    compounds_df.at[idx, 'Molecular Weight'] = mol_weight
-    compounds_df.at[idx, 'logP (Solubility)'] = logp
-    compounds_df.at[idx, 'Boiling Point'] = boiling_point
+    if mol_weight is not None and float(mol_weight) <= 1000.00:
+        compounds_df.at[idx, 'Molecular Weight'] = mol_weight
+        compounds_df.at[idx, 'logP (Solubility)'] = logp
+        compounds_df.at[idx, 'Boiling Point'] = boiling_point
 
 # Save the enriched data into a new CSV file
 compounds_df.to_csv('natural_compounds_with_properties.csv', index=False)
