@@ -1,3 +1,7 @@
+"""
+This module is used to establish connections with the server
+
+"""
 import requests
 
 def session_start(api_key, base_url, refer_url):
