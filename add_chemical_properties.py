@@ -162,8 +162,8 @@ class CompoundProcessor:
             print("Missing compounds log saved to 'missing_cas_log.txt'")
 
 if __name__ == "__main__":
-    input_file = 'annot_relation_result_latest.csv'
-    output_file = 'enriched_data_with_pubchem_features.csv'
+    input_file = 'data.csv'
+    output_file = 'features.csv'
 
     processor = CompoundProcessor(input_file, output_file)
     processor.process_compounds()
