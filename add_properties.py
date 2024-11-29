@@ -1,161 +1,190 @@
-import pandas as pd
+import csv
 import pubchempy as pcp
 import requests
-import time
-from concurrent.futures import ThreadPoolExecutor, as_completed
+import pandas as pd
 
 
-class ChemScraper:
-    """Handles fetching compound information, synonyms, and CAS numbers using PubChem."""
+class CompoundSynonymFinder:
+    """
+    A class to find synonyms for chemical compounds using PubChemPy and PubChem's web API.
+    """
 
-    def get_compound_info(self, compound_name: str) -> dict:
-        """Fetch compound properties, CAS number, and classification."""
+    def __init__(self):
+        pass
+
+    def get_synonym_pubchempy(self, compound_name):
+        """
+        Retrieves a synonym for the compound using PubChemPy.
+        """
         try:
-            compound = pcp.get_compounds(compound_name, 'name')
-            compound = compound[0] if compound else None
-            compound_info = {
-                "compound_name": compound_name,
-                "cas_number": self.get_cas_number(compound_name),
-                "classification": self.get_classification(compound_name),
-            }
-            if compound:
-                properties = [
-                    "cid", "molecular_formula", "molecular_weight", "canonical_smiles",
-                    "inchi", "iupac_name", "exact_mass", "charge"
-                ]
-                for prop in properties:
-                    value = getattr(compound, prop, None)
-                    compound_info[prop] = str(value) if value else "NA"
-            return compound_info
+            compounds = pcp.get_compounds(compound_name, 'name')
+            if compounds:
+                compound = compounds[0]
+                synonyms = pcp.get_synonyms(compound.cid, 'cid')
+                if synonyms:
+                    return synonyms[0]['Synonym'][0] if 'Synonym' in synonyms[0] else None
+            return None
         except Exception as e:
-            print(f"Error fetching compound info for {compound_name}: {e}")
-            return {"compound_name": compound_name, "error": str(e)}
+            print(f"PubChemPy error for '{compound_name}': {e}")
+            return None
 
-    def get_classification(self, compound_name: str) -> str:
-        """Fetch classification for a compound using PubChem REST API."""
-        url = f"https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/{compound_name}/classification/JSON"
-        response = self.fetch_with_retry(url)
-        if response:
-            try:
-                classifications = response.get("Hierarchies", {}).get("Hierarchy", [])
-                if classifications:
-                    return classifications[0].get("Description", "NA")
-            except Exception as e:
-                print(f"Error fetching classification for {compound_name}: {e}")
-        return "NA"
-
-    def fetch_with_retry(self, url, retries=5):
-        """Handle HTTP requests with retries and exponential backoff."""
-        for attempt in range(retries):
-            try:
-                response = requests.get(url, timeout=10)
-                if response.status_code == 200:
-                    return response.json()
-                elif "PUGREST.ServerBusy" in response.text:
-                    print(f"Server busy (attempt {attempt + 1}), retrying...")
-                    time.sleep(2 ** attempt)  # Exponential backoff
-            except Exception as e:
-                print(f"Error fetching data: {e}")
-        return None  # Return None if all retries fail
-
-    def get_cas_number(self, compound_name: str, retries: int = 3) -> str:
-        """Fetch CAS number for a compound using PubChem REST API."""
-        url = f"https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/{compound_name}/synonyms/JSON"
-        response = self.fetch_with_retry(url)
-        if response:
-            try:
-                synonyms = response.get("InformationList", {}).get("Information", [])[0].get("Synonym", [])
-                for synonym in synonyms:
-                    if self.validate_cas(synonym):
-                        return synonym
-            except Exception as e:
-                print(f"Error processing CAS data for {compound_name}: {e}")
-        return "NA"
-
-    @staticmethod
-    def validate_cas(cas_number: str) -> bool:
-        """Validate CAS number format and checksum."""
-        parts = cas_number.split('-')
-        if len(parts) != 3:
-            return False
-        digits, checksum = ''.join(parts[:-1]), parts[-1]
+    def get_synonym_from_web(self, compound_name):
+        """
+        Retrieves a synonym for the compound using PubChem's web API.
+        """
         try:
-            calculated_checksum = sum((i + 1) * int(d) for i, d in enumerate(reversed(digits))) % 10
-            return int(checksum) == calculated_checksum
-        except ValueError:
-            return False
+            base_url = "https://pubchem.ncbi.nlm.nih.gov/rest/autocomplete/compound/"
+            query_url = f"{base_url}{compound_name}/json?limit=5"
+            response = requests.get(query_url)
+            response.raise_for_status()
+            data = response.json()
+
+            if 'dictionary_terms' in data and 'compound' in data['dictionary_terms']:
+                return data['dictionary_terms']['compound'][0]  # Return the first synonym
+            return None
+        except Exception as e:
+            print(f"Web API error for '{compound_name}': {e}")
+            return None
+
+    def find_synonym(self, compound_name):
+        """
+        Finds a synonym for the given compound name using both PubChemPy and the web API.
+        """
+        synonym = self.get_synonym_pubchempy(compound_name)
+        if synonym:
+            return synonym
+
+        synonym = self.get_synonym_from_web(compound_name)
+        return synonym if synonym else "Not Found"
 
 
-class CompoundProcessor:
-    """Processes compound information and saves to CSV."""
+class CompoundNameRetriever:
 
-    def __init__(self, input_file: str, output_file: str):
-        self.scraper = ChemScraper()
-        self.input_file = input_file
-        self.output_file = output_file
+    def __init__(self):
+        self.synonym_finder = CompoundSynonymFinder()
 
-    def preprocess_and_clean(self) -> pd.DataFrame:
-        """Parse and clean the input file into a DataFrame."""
-        cleaned_rows = []
-        with open(self.input_file, 'r') as file:
-            lines = file.readlines()
+    def read_compound_names(self, compound_file):
+        """
+        Reads compound names from a CSV file. Sanitizes headers and removes empty columns.
+        """
+        try:
+            data = pd.read_csv(compound_file)
+            # Remove empty or unnamed columns
+            data = data.loc[:, ~data.columns.str.contains('^Unnamed')]
+            print("Filtered Columns:", data.columns.tolist())  # Debugging
 
-        # Fix the header
-        header = ["Subject", "Object", "Subject Name", "Object Name", "Score", "Overlap"]
+            # Ensure column names are stripped of whitespace
+            data.columns = data.columns.str.strip()
 
-        for line in lines[1:]:
-            # Replace mixed spaces/tabs and split into columns
-            cleaned_line = line.strip().replace('\t', ' ')
-            split_line = cleaned_line.split(maxsplit=5)  # Split into 6 columns max
-            if len(split_line) == 6:  # Ensure correct number of columns
-                cleaned_rows.append(split_line)
+            # Extract compound names and return them as a list
+            if 'Compound Name' in data.columns:
+                return data['Compound Name'].tolist()
             else:
-                print(f"Skipping malformed line: {line}")
-
-        # Convert to DataFrame
-        return pd.DataFrame(cleaned_rows, columns=header)
-
-    def process_compounds(self):
-        """Load compounds from input file and retrieve their information."""
-        try:
-            # Preprocess the file into a DataFrame
-            data = self.preprocess_and_clean()
-            print(f"Available columns: {list(data.columns)}")
-            print(f"Sample data: \n{data.head()}")
-
-            # Check if 'Subject Name' column exists
-            if 'Subject Name' not in data.columns:
-                print(f"Error: 'Subject Name' column not found in the input file.")
-                return
-
-            compound_names = data['Subject Name'].dropna().unique()
-            print(f"Processing {len(compound_names)} unique compounds...")
-
-            results = []
-            with ThreadPoolExecutor(max_workers=10) as executor:
-                futures = {executor.submit(self.scraper.get_compound_info, name): name for name in compound_names}
-                for future in as_completed(futures):
-                    results.append(future.result())
-
-            # Split results into two files
-            results_df = pd.DataFrame(results)
-            with_cas = results_df[results_df['cas_number'] != "NA"]
-            without_cas = results_df[results_df['cas_number'] == "NA"]
-
-            # Save results
-            with_cas.to_csv(self.output_file.replace(".csv", "_with_cas.csv"), index=False)
-            without_cas.to_csv(self.output_file.replace(".csv", "_without_cas.csv"), index=False)
-
-            print(f"Compounds with CAS saved to {self.output_file.replace('.csv', '_with_cas.csv')}")
-            print(f"Compounds without CAS saved to {self.output_file.replace('.csv', '_without_cas.csv')}")
-
+                raise KeyError("Column 'Compound Name' not found in the CSV file.")
         except Exception as e:
-            print(f"Error processing compounds: {e}")
+            print(f"Error reading compound file: {e}")
+            return []
+
+    def get_compound_properties(self, compound_names):
+        """
+        Retrieves detailed properties for a list of compound names, including CAS number.
+        """
+        compound_details = []
+        for name in compound_names:
+            try:
+                # Find a synonym for the compound
+                synonym = self.synonym_finder.find_synonym(name)
+
+                # Try to retrieve the compound using the original name or synonym
+                compound = pcp.get_compounds(name, 'name')
+                if not compound and synonym != "Not Found":
+                    compound = pcp.get_compounds(synonym, 'name')
+
+                compound = compound[0] if compound else None
+
+                if compound:
+                    # Retrieve CAS number from synonyms (if available)
+                    cas_number = self.get_cas_number(compound.cid)
+
+                    compound_details.append({
+                        'Compound Name': name,
+                        'Synonym': synonym,
+                        'CAS Number': cas_number,
+                        'CID': compound.cid,
+                        'Molecular Formula': compound.molecular_formula,
+                        'Molecular Weight': compound.molecular_weight,
+                        'Canonical SMILES': compound.canonical_smiles,
+                        'Isomeric SMILES': compound.isomeric_smiles,
+                    })
+                else:
+                    compound_details.append(self._not_found_entry(name, synonym))
+            except Exception as e:
+                print(f"Error processing compound '{name}': {e}")
+                compound_details.append(self._not_found_entry(name, "Not Found", error=f"Error: {e}"))
+        return compound_details
+
+    def get_cas_number(self, cid):
+        """
+        Retrieves the CAS number for a compound using its CID from PubChem.
+        """
+        try:
+            properties = pcp.Compound.from_cid(cid).synonyms
+            for synonym in properties:
+                if synonym and synonym.replace("-", "").isdigit():  # Match CAS-like pattern
+                    return synonym
+            return "Not Found"
+        except Exception as e:
+            print(f"Error fetching CAS number for CID {cid}: {e}")
+            return "Not Found"
+
+    def _not_found_entry(self, name, synonym, error="Not Found"):
+        """
+        Returns a default dictionary for not-found compounds.
+        """
+        return {
+            'Compound Name': name,
+            'Synonym': synonym,
+            'CAS Number': error,
+            'CID': error,
+            'Molecular Formula': error,
+            'Molecular Weight': error,
+            'Canonical SMILES': error,
+            'Isomeric SMILES': error,
+        }
+
+    def write_with_properties(self, output_file, compound_details):
+        """
+        Writes compound details to a new CSV file.
+        """
+        try:
+            # Write to CSV
+            fieldnames = ['Compound Name', 'Synonym', 'CAS Number', 'CID', 'Molecular Formula', 
+                          'Molecular Weight', 'Canonical SMILES', 'Isomeric SMILES']
+            with open(output_file, 'w', newline='') as f:
+                writer = csv.DictWriter(f, fieldnames=fieldnames)
+                writer.writeheader()
+                writer.writerows(compound_details)
+            print(f"Compound details saved to {output_file}.")
+        except Exception as e:
+            print(f"Error writing to file: {e}")
 
 
+# Main section
 if __name__ == "__main__":
-    input_file = 'annot_relation_result_latest.csv'
-    output_file = 'enriched_data_with_pubchem_features.csv'
+    compound_file_path = 'merged_data2.csv'  # Input file
+    output_file_path = 'compound_properties.csv'  # Output file
 
-    processor = CompoundProcessor(input_file, output_file)
-    processor.process_compounds()
+    retriever = CompoundNameRetriever()
+
+    # Read compound names
+    compound_names = retriever.read_compound_names(compound_file_path)
+
+    if compound_names:
+        # Get compound properties
+        print("Retrieving Compound Properties...")
+        compound_details = retriever.get_compound_properties(compound_names)
+
+        # Write results to a new CSV file
+        retriever.write_with_properties(output_file_path, compound_details)
+    else:
+        print("No compound names found. Please check your input file.")
