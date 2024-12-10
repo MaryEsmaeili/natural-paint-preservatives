@@ -309,6 +309,21 @@ def get_api_concepsets_relations(session, url, api_key, ret_max, concepts_list, 
 
 
 
+def get_api_relation_evidence(session, url, api_key, ret_max, subject_id, object_id, ordering):
+    """ This is the get api to get the relations of conceptset"""
+    params ={}
+    params['retmax'] = ret_max
+    params['apikey'] = api_key
+    params['subject'] = subject_id
+    params['object'] = object_id
+    params['ordering'] =  ordering
+    response = session.get(url + "relation/evidence/", params=params)
+    data = response.json()
+    evidence = data['result']["evidence"]
+    return evidence
+
+
+
 
 def get_conceptset_relation(session, url, payload, concepts_list, target_list=None, vocab_ids=None):
     """Fetches the relations for the given concept IDs."""
@@ -322,41 +337,17 @@ def get_conceptset_relation(session, url, payload, concepts_list, target_list=No
     # if isinstance(concepts_str, list):
     if vocab_ids:
         payload['vocab_ids'] = ','.join(vocab_ids)
-    # else:
-    #     payload['vocab_ids'] = vocab_id
 
-    # print(payload['concept_ids_subject'], payload['vocab_ids'])
-
-    # print(results.text)
-    # relation = results.json()['result']["relations"]
 
     all_relations = []
-    # next_page = True
-    # ret_stsart =0
-    # ret_max = 10000
-    # while next_page:
-    #     payload['retmax'] = ret_max
-    #     payload['retstart'] = ret_stsart
+
         
     response = session.post(url + "conceptset/relations/", payload)
-    # if response.status_code != 200:
-    #     print(f"Error{response.status_code}: {response.text}")
-    #     break
+
     data = response.json()
     relations = data['result'].get("relations", [])
     # print(len(relations))
     all_relations.extend(relations)
-
-        # next_page = data['result'].get('next')
-        # if next_page:
-        #     current_page += 1
-        # else:
-        #     break
-        
-        # if len(relations) < ret_max:
-        #     break
-        # ret_stsart+=ret_max
-            
 
     return all_relations
 
@@ -414,3 +405,5 @@ def get_conceptset_relation(session, url, payload, concepts_list, target_list=No
             
 
     return all_relations
+
+
