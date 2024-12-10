@@ -4,10 +4,11 @@ __pycache__/
 *$py.class
 white_Board_slides/
 standford_class_notes/
+*.DS_Store
 # C extensions
 *.so
 files/
-.csv
+*.csv
 # Distribution / packaging
 .Python
 build/
