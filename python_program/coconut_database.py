@@ -89,10 +89,10 @@ def extract_single_csv_from_zip(zip_path: str, output_dir: str) -> str:
 
 if __name__ == "__main__":
     
-    url = 'https://coconut.naturalproducts.net/'
-    email = "REDACTED"
-    password = "REDACTED"
-    db = CoconutDBAPI(url, email, password)
+    # url = 'https://coconut.naturalproducts.net/'
+    # email = ""
+    # password = ""
+    # db = CoconutDBAPI(url, email, password)
 
     # # smile_list = "CC(C)C(=O)O"
     # def get_smiles(smiles_list):
@@ -118,8 +118,13 @@ if __name__ == "__main__":
     print(both_true)
     
     true_smile = coconut_valid[coconut_valid['canonical_smile_valid'] == True]
-    true_cas = coconut_valid[coconut_valid['cas_valid'] == True]
+    true_smile.to_csv('smile.csv')
     
+    
+    true_cas = coconut_valid[coconut_valid['cas_valid'] == True]
+    true_cas.to_csv('cas.csv')
+    true_name = coconut_valid[coconut_valid['name_valid'] == True]
+    true_name.to_csv('name.csv')
     print(true_smile[true_smile['CAS Number'].isin(coconut_df['cas'])])
     print((len(true_smile['CAS Number'])))
     print(coconut_valid[coconut_valid['name_valid'] == True])
