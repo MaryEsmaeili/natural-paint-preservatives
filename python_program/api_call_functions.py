@@ -407,3 +407,28 @@ def get_conceptset_relation(session, url, payload, concepts_list, target_list=No
     return all_relations
 
 
+
+def get_highlight_text(session, url, payload, pmids, concept_ids):
+    
+    payload['retmax'] = 100000000
+    payload['pmids'] = ','.join(pmids)
+    
+    payload['concept_ids'] = ','.join(concept_ids)
+    response = session.post(url + "refset/markup/", payload)
+    
+    data = response.json()
+    markup_text = data['result'].get('markup', [])
+    
+
+    
+def get_article_score(session, url, payload, ret_max, pmids):
+    
+    payload['retmax'] = ret_max
+    payload['pmids'] = ','.join(pmids)
+    response = session.post(url + "refset/class_scores/", payload)
+    
+    data = response.json()
+    classifications = data['result']['class_scores']
+    return classifications
+    
+    
