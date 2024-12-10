@@ -90,8 +90,8 @@ def extract_single_csv_from_zip(zip_path: str, output_dir: str) -> str:
 if __name__ == "__main__":
     
     url = 'https://coconut.naturalproducts.net/'
-    email = "REDACTED"
-    password = "REDACTED"
+    email = ""
+    password = ""
     db = CoconutDBAPI(url, email, password)
 
     # # smile_list = "CC(C)C(=O)O"
