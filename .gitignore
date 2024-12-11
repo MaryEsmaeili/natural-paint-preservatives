@@ -2,6 +2,9 @@
 __pycache__/
 *.py[cod]
 *$py.class
+annot_relation_result_concepset_relation.csv
+natural_compounds_with_properties.csv
+
 white_Board_slides/
 standford_class_notes/
 *.DS_Store
@@ -23,7 +26,6 @@ lib64/
 parts/
 sdist/
 var/
-data_prev/
 wheels/
 share/python-wheels/
 *.egg-info/
@@ -169,7 +171,9 @@ cython_debug/
 #.idea/
 filtered.csv
 chem.csv
-
+merged_data2.csv
+annot_relation_result_latest.csv
+jasper.py
 res.json
 result.json
 res.trxt
@@ -178,3 +182,4 @@ compounds_with_properties
 coconut
 smile.txt
 natural_compounds_with_properties.csv
+
