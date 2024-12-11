@@ -1,9 +1,17 @@
 {
     "api_key": "",
-    "url": "http://www.tenwisedev.nl:6001/mlquery/",
-    "refer_url": "https://apimlqv2.tenwiseservice.nl/",
-    "concepts_str": "HGNC:4540,TWDIS_06685",
-    "ids" : ["HGNC:4540","TWDIS_06685"],
-    "output_file_path" : "relations_output.txt"
-
+    "base_url": "https://apidev.tenwisedev.nl/api/mlquery/",
+    "refer_url": "https://apidev.tenwisedev.nl/api/mlquery/",
+    "vocab": ["ONT1006", "ONT9002"],
+    "interested_bacteria_list" : ["TAX_287", "TAX_303", "TAX_292", "TAX_294", "TAX_1423", "TAX_1402", "TAX_1390", "TAX_1351", "TAX_584", "TAX_1580",
+            "TAX_562", "TAX_1270", "TAX_5061", "TAX_5062", "TAX_5580", "TAX_1173061", "TAX_28572", "TAX_29917", "TAX_5537", "TAX_5476"],
+    "concept_id": ["ANTIM_0001", "ANTIM_0002", "ANTIM_0003", "ANTIM_0004", "ANTIM_0005", "ANTIM_0006", "ANTIM_0007", "ANTIM_0008", "ANTIM_0009"],
+    "new_search_word" : ["antimicrobic", "anti-microbial","fungicidal agent", "antimicrobial agents", "antimicrobial compounds", "natural antimicrobials", "antifungal agents"],
+    "output_file": "data/compound_list.csv",
+    "compound_with_properties": "compounds_with_properties/compound_properties.csv",
+    "eu_biocide": "biocide/art_95_list_en.xlsx",
+    "coconut_url": "https://coconut.naturalproducts.net/",
+    "email" : "",
+    "password" : "",
+    "nl_biocide" : "biocide/Biocides_BPR_name-CID-CAS-numbers.txt"
 }
