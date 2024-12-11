@@ -10,6 +10,7 @@ standford_class_notes/
 *.DS_Store
 # C extensions
 *.so
+*.txt
 files/
 *.csv
 # Distribution / packaging
