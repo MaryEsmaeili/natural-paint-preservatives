@@ -1,19 +1,24 @@
-annot_relation_result_concepset_relation.csv
-natural_compounds_with_properties.csv
 # Byte-compiled / optimized / DLL files
 __pycache__/
 *.py[cod]
 *$py.class
+annot_relation_result_concepset_relation.csv
+natural_compounds_with_properties.csv
 
+white_Board_slides/
+standford_class_notes/
+*.DS_Store
 # C extensions
 *.so
-
+files/
+*.csv
 # Distribution / packaging
 .Python
 build/
 develop-eggs/
 dist/
 downloads/
+data_prev2
 eggs/
 .eggs/
 lib/
@@ -27,7 +32,9 @@ share/python-wheels/
 .installed.cfg
 *.egg
 MANIFEST
-
+data/
+prev_main.py
+check.py
 # PyInstaller
 #  Usually these files are written by a python script from a template
 #  before PyInstaller builds the exe, so as to inject date/other infos into it.
@@ -162,6 +169,17 @@ cython_debug/
 #  and can be added to the global gitignore or merged into this file.  For a more nuclear
 #  option (not recommended) you can uncomment the following to ignore the entire idea folder.
 #.idea/
+filtered.csv
+chem.csv
 merged_data2.csv
 annot_relation_result_latest.csv
 jasper.py
+res.json
+result.json
+res.trxt
+biocide
+compounds_with_properties
+coconut
+smile.txt
+natural_compounds_with_properties.csv
+
