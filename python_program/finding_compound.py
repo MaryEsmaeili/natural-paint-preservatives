@@ -225,6 +225,12 @@ if __name__ == '__main__':
     
     ## finding_article_microbiome:
     
+    with_pmid_clf_score = get_pmid_classifications(filter_biocide.df, chunk_size, session, url, payload, ret_max )
+    
+    with_pmid_clf_score.to_csv('pmid_clf.csv')
+    
+    print(with_pmid_clf_score.shape)
+    
     
 
 

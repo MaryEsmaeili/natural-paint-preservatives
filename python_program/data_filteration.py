@@ -7,6 +7,7 @@ from rdkit import Chem
 import os
 import zipfile
 
+
 def check_smiles(smiles):
     mol = Chem.MolFromSmiles(smiles)
     try:
@@ -47,18 +48,26 @@ if __name__ == "__main__":
     df['Molecular Weight'] = pd.to_numeric(df['Molecular Weight'], errors='coerce')
     
     comp_csv= pd.read_csv('/Users/eshita-pc/Documents/finding_natural_preservation_for_paint/python_program/compounds_with_properties/compound_properties.csv', sep= ',')
-    print(comp_csv.shape)
+    # print(comp_csv.shape)
     merged_df = pd.read_csv('data/merged_data2.csv', sep= ',')
-    print(merged_df.shape)
+    # print(merged_df.shape)
     comon_name = comp_csv['Compound Name'].isin(merged_df['Compound Name'].tolist())
-    print(len(comon_name))
+    # print(len(comon_name))
     convo = pd.merge(merged_df, comp_csv, left_on = 'Compound Name', right_on='Compound Name', how='inner')
-    print(len(convo['Compound Name'].unique()))
+    # print(len(convo['Compound Name'].unique()))
     convo = convo.drop_duplicates(subset=['Compound Name'], keep='first')
     # Check overlapping keys
     overlap = set(merged_df['Compound Name']).intersection(set(comp_csv['Compound Name']))
-    print(len(overlap))  # Number of overlapping keys
-
+    # print(len(overlap))  # Number of overlapping keys
+    
+    # Fenna's synthetic data file path
+    synthetic_data = app_json['synthetic_data']
+    synthetic_df = pd.read_csv(synthetic_data, sep = '\t')
+    print('synthetic_one', synthetic_df)
+    
+    
+    
+    
     # df['Valid']= df['Canonical SMILES'].apply(check_smiles)
     # print(df['Valid'].unique())
     
@@ -76,9 +85,9 @@ if __name__ == "__main__":
     
     
     
-    df = pd.read_csv(extract_single_csv_from_zip('/Users/eshita-pc/Documents/finding_natural_preservation_for_paint/python_program/coconut/coconut_complete-10-2024.csv.zip', '/Users/eshita-pc/Documents/finding_natural_preservation_for_paint/python_program/coconut'))
-    print(df.shape)
-    print(df)
+    # df = pd.read_csv(extract_single_csv_from_zip('/Users/eshita-pc/Documents/finding_natural_preservation_for_paint/python_program/coconut/coconut_complete-10-2024.csv.zip', '/Users/eshita-pc/Documents/finding_natural_preservation_for_paint/python_program/coconut'))
+    # print(df.shape)
+    # print(df)
     
     
     
@@ -105,12 +114,24 @@ if __name__ == "__main__":
     
     # df.to_csv('data/new_list.csv',index = False)
     
-        
+    
+    
+    # synthetic_one check
+    
+    filtered_df = pd.read_csv('filtered.csv', delimiter=',')
+    print(filtered_df.shape)
+    # # args_smile= next(get_smiles(df['Canonical SMILES']))
+    
+    syn_valid = filtered_df
+    syn_valid['syn_smile_valid'] = filtered_df['Canonical SMILES'].isin(synthetic_df['canonical_smiles'])
+    
+    print(syn_valid)
+    
+    print( syn_valid[syn_valid['syn_smile_valid'] == False])
     
     
     
-    
-    
+    syn_valid[syn_valid['syn_smile_valid'] == False].to_csv('after_fennas_synthetics_comp_exclude/natural.csv')
     
     
    

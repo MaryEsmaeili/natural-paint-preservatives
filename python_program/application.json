@@ -13,5 +13,6 @@
     "coconut_url": "https://coconut.naturalproducts.net/",
     "email" : "",
     "password" : "",
-    "nl_biocide" : "biocide/Biocides_BPR_name-CID-CAS-numbers.txt"
+    "nl_biocide" : "biocide/Biocides_BPR_name-CID-CAS-numbers.txt",
+    "synthetic_data": "synthetic_data/non_natural_products.txt"
 }

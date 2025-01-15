@@ -1,5 +1,9 @@
 from api_call_functions import *
 import json
+from multiprocessing import Pool
+import re
+import pandas as pd
+
 def get_json(file_name):
     """Load JSON data from a file."""
     with open(file_name) as file:
@@ -55,4 +59,44 @@ def process_article_classifications(args):
 def get_smiles(smiles_list):
     for i in smiles_list:
         yield i
+
+
+def process_rows(row, chunk_size, session, url, payload, ret_max):
+    
+    pmid_list = row['pmid_list']
+    
+    chunks_pmids = list(
+        chunk_data(pmid_list, chunk_size))
+    args_article_clf = [
+        (chunk, session, url, payload, ret_max) for chunk in chunks_pmids
+    ]
+    with Pool(5) as pool:
+        results = pool.map(process_article_classifications, args_article_clf)
+
+    com_result = [ res for sublist in results for res in sublist]
+    micro_pmid = []
+    classifier_score = []
+    
+    for result in com_result:
+        print(result['classifier'])
+        
+        if re.match(r"^microbiome_\w+\b", result['classifier'], re.IGNORECASE):
+            micro_pmid.append(result['abs_id'])
+            classifier_score.append(result['classifier_score'])
+    return micro_pmid, classifier_score
+
+def get_pmid_classifications(df, chunk_size, session, url, payload, ret_max ):
+    
+    df[['Microbiome_pmids', 'Classification_score']] = df.apply(lambda row: pd.Series(process_rows(row, chunk_size, session, url, payload, ret_max)), axis=1)
+    
+    return df
+            
+
+            
+        
+         
+    
+
+    
+
 

@@ -1,6 +1,8 @@
 name: paint
 channels:
   - conda-forge
+  - defaults
+  - bioconda
 dependencies:
   - pandas
   - numpy
@@ -8,4 +10,15 @@ dependencies:
   - dash
   - requests
   - pyyaml
+  - snakemake-minimal>=8.4.4  
+  - jinja2
+  - matplotlib
+  - graphviz
+  - bcftools
+  - samtools
+  - bwa
+  - pygments
   - pip
+  - pip:
+    - pysam==0.22
+    - scikit-learn  

@@ -307,8 +307,6 @@ def get_api_concepsets_relations(session, url, api_key, ret_max, concepts_list, 
     return relations
 
 
-
-
 def get_api_relation_evidence(session, url, api_key, ret_max, subject_id, object_id, ordering):
     """ This is the get api to get the relations of conceptset"""
     params ={}
@@ -319,11 +317,8 @@ def get_api_relation_evidence(session, url, api_key, ret_max, subject_id, object
     params['ordering'] =  ordering
     response = session.get(url + "relation/evidence/", params=params)
     data = response.json()
-    evidence = data['result']["evidence"]
+    evidence = data['result']['evidence']
     return evidence
-
-
-
 
 def get_conceptset_relation(session, url, payload, concepts_list, target_list=None, vocab_ids=None):
     """Fetches the relations for the given concept IDs."""
@@ -422,9 +417,9 @@ def get_highlight_text(session, url, payload, pmids, concept_ids):
 
     
 def get_article_score(session, url, payload, ret_max, pmids):
-    
+    print(pmids)
     payload['retmax'] = ret_max
-    payload['pmids'] = ','.join(pmids)
+    payload['pmids'] = ','.join(str(pmid) for pmid in pmids)
     response = session.post(url + "refset/class_scores/", payload)
     
     data = response.json()
