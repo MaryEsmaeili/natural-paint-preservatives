@@ -31,9 +31,6 @@ if __name__ == '__main__':
     compound_with_properties = app_json['compound_with_properties']
     eu_biocide = app_json['eu_biocide']
     nl_biocide = app_json['nl_biocide']
-    
-    
-    
 
     # Session started
     session, payload = session_start(api_key, url, refer_url)
@@ -42,31 +39,31 @@ if __name__ == '__main__':
     ret_max = 1000000000
 
     # Prepare arguments for keyword search
-    # args_free_search = [(word, session, url, api_key, ret_max)
-    #                     for word in new_search_word]
+    args_free_search = [(word, session, url, api_key, ret_max)
+                        for word in new_search_word]
 
     # # Process keyword to PMIDs
-    # with Pool(5) as p:
-    #     results = p.map(process_keyword_pmid, args_free_search)
+    with Pool(5) as p:
+        results = p.map(process_keyword_pmid, args_free_search)
 
-    # # Flatten and removing duplicates results
-    # keyword_pmid = set([pmid for sublist in results for pmid in sublist])
+    # Flatten and removing duplicates results
+    keyword_pmid = set([pmid for sublist in results for pmid in sublist])
 
-    # # Chunking PMIDs for concepts processing
-    # chunks_pmid = list(chunk_data(list(keyword_pmid), chunk_size))
-    # args_pmid_concept = [(chunk, session, url, api_key, ret_max)
-    #                      for chunk in chunks_pmid]
+    # Chunking PMIDs for concepts processing
+    chunks_pmid = list(chunk_data(list(keyword_pmid), chunk_size))
+    args_pmid_concept = [(chunk, session, url, api_key, ret_max)
+                         for chunk in chunks_pmid]
 
     # # Process PMIDs to concepts
-    # with Pool(5) as p:
-    #     results = p.map(process_pmid_concept, args_pmid_concept)
+    with Pool(5) as p:
+        results = p.map(process_pmid_concept, args_pmid_concept)
 
-    # concept_ids = set()
-    # for pmids_2_concepts in results:
-    #     if pmids_2_concepts:
-    #         concept_ids.update(sum(pmids_2_concepts, []))
+    concept_ids = set()
+    for pmids_2_concepts in results:
+        if pmids_2_concepts:
+            concept_ids.update(sum(pmids_2_concepts, []))
 
-    # concept_ids.update(added_concept_id)
+    concept_ids.update(added_concept_id)
 
     # Prepare arguments for concept set vocab relations
     chunks_concept_set_vocab_relations = list(
