@@ -162,6 +162,8 @@ if __name__ == '__main__':
     # dropping the duplicate compound id and only keeping the unique compound
     unique_compound_df = df.drop_duplicates(subset= 'CompoundID').reset_index(drop=True)
     
+    # new 
+    print(unique_compound_df.shape)
     
     args_bacteria_relation_evidence = [
         (compoind_id, bacteria, session, url, api_key, ret_max,'total_hits')
@@ -195,28 +197,44 @@ if __name__ == '__main__':
     }, inplace=True)
     
     print(grouped_df.shape)
-    grouped_df.to_csv('data/grouped_data.csv')
+    # grouped_df.to_csv('data/grouped_data.csv')
+    
+    #new try 
+    grouped_df.to_csv('last_try/grouped_data.csv')
+    
     print(unique_compound_df.shape)
     unique_compound_df['Bacteria Name'] = unique_compound_df['Bacteria Name'].str.lower()
     
     merged_df = pd.merge(unique_compound_df, grouped_df, left_on=['Compound Name','Bacteria Name'],right_on=['subject_string','object_string'], how='inner')
-    merged_df.to_csv('data/merged_data2.csv')
+    # merged_df.to_csv('data/merged_data2.csv')
+    
+        
+    # new try    
+    merged_df.to_csv('last_try/merged_data2.csv')
+
     merged_df.drop(columns=['subject_string','object_string'], inplace=True)
     
     # Updating df with chemical properties:
     chem_properties_df = pd.read_csv(compound_with_properties, delimiter=',')
-    
+
     chem_properties_df = pd.merge(merged_df, chem_properties_df, left_on = 'Compound Name', right_on='Compound Name', how='inner')
     chem_properties_df = chem_properties_df.drop_duplicates(subset=['Compound Name'], keep='first')
 
-    chem_properties_df.to_csv('chem.csv')
+    
+    # chem_properties_df.to_csv('chem.csv')
+    #new try
+    chem_properties_df.to_csv('last_try/chem.csv')
+
     # molecular weight >150 and <1000 filterations 
     chem_properties_df['Molecular Weight'] = pd.to_numeric(chem_properties_df['Molecular Weight'], errors='coerce')
     chem_properties_df = chem_properties_df[(chem_properties_df['Molecular Weight']> 150.0) & (chem_properties_df['Molecular Weight'] <=1000.0)]
     
     # biocide_filterations:
     filter_biocide = BiocidesFilterations(chem_properties_df,eu_biocide,nl_biocide)
-    print(filter_biocide.df.to_csv('filtered.csv'))
+    
+    #new_try
+    filter_biocide.df.to_csv('last_try/filtered.csv')
+    # print(filter_biocide.df.to_csv('filtered.csv'))
 
     
     
@@ -224,7 +242,9 @@ if __name__ == '__main__':
     
     with_pmid_clf_score = get_pmid_classifications(filter_biocide.df, chunk_size, session, url, payload, ret_max )
     
-    with_pmid_clf_score.to_csv('pmid_clf.csv')
+    # with_pmid_clf_score.to_csv('pmid_clf.csv')
+    with_pmid_clf_score.to_csv('last_try/pmid_clf.csv')
+
     
     print(with_pmid_clf_score.shape)
     

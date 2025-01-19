@@ -122,9 +122,9 @@ if __name__ == "__main__":
     
     
     true_cas = coconut_valid[coconut_valid['cas_valid'] == True]
-    true_cas.to_csv('cas.csv')
+    true_cas.to_csv('last_try/cas.csv')
     true_name = coconut_valid[coconut_valid['name_valid'] == True]
-    true_name.to_csv('name.csv')
+    true_name.to_csv('last_try/name.csv')
     print(true_smile[true_smile['CAS Number'].isin(coconut_df['cas'])])
     print((len(true_smile['CAS Number'])))
     print(coconut_valid[coconut_valid['name_valid'] == True])
