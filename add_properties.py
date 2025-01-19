@@ -69,6 +69,7 @@ class CompoundNameRetriever:
         """
         try:
             data = pd.read_csv(compound_file)
+            print(data)
             # Remove empty or unnamed columns
             data = data.loc[:, ~data.columns.str.contains('^Unnamed')]
             print("Filtered Columns:", data.columns.tolist())  # Debugging
@@ -171,8 +172,8 @@ class CompoundNameRetriever:
 
 # Main section
 if __name__ == "__main__":
-    compound_file_path = 'merged_data2.csv'  # Input file
-    output_file_path = 'compound_properties.csv'  # Output file
+    compound_file_path = 'last_try/merged_data2.csv'  # Input file
+    output_file_path = 'last_try/compound_properties.csv'  # Output file
 
     retriever = CompoundNameRetriever()
 
