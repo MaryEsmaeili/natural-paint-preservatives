@@ -8,7 +8,8 @@ import pandas as pd
 from rdkit.DataStructs.cDataStructs import CreateFromBitString
 from scipy.spatial.distance import squareform
 from scipy.cluster.hierarchy import dendrogram, linkage
-import matplotlib.pyplot as plt
+import matplotlib.pyplot as plt 
+from helping_functions import *
 
 
 def args_parser():
@@ -16,7 +17,8 @@ def args_parser():
     parser = argparse.ArgumentParser(
         description=" Getting fingerprint file path and output file path")
     parser.add_argument('--input', type=str, required=True, help= "Path to fingerprint input file")
-    parser.add_argument('--output', type=str, required=True, help="Path to save the output cluster label")
+    parser.add_argument('--output1', type=str, required=True, help="Path to save the output cluster label")
+    parser.add_argument('--output2', type=str, required=True, help="Path to save the inter cluster tanimoto similarity graph")
     args = parser.parse_args()
     return args
 
@@ -69,9 +71,18 @@ def main():
     agglomerative_clustering =Agglomerative(finger_print, distance_threshold=0.87)
     agglomerative_clustering.clustering()
     labels= agglomerative_clustering.clusters_label
-    print(labels)
+    
+    clustered_fps = [[] for _ in range(len(np.unique(labels)))]
+    
+    for i, label in enumerate(labels):
+        clustered_fps[label].append(finger_print[i])
+    # Computing intra-cluster Tanimoto similarities
+    intra_sim = intra_tanimoto(clustered_fps)
+    # excluding cluster consist of two molecules
+    intra_sim= [x for x in intra_sim if len(x) >1]
+    plot_intra_cluster_similarity(intra_sim, args.output2)
     # save the cluster labels
-    pd.DataFrame({'cluster': labels}).to_csv(args.output, index = False)
+    pd.DataFrame({'cluster': labels}).to_csv(args.output1, index = False)
     
     
 if __name__==  '__main__':

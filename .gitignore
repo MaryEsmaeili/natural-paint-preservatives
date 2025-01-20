@@ -4,7 +4,7 @@ __pycache__/
 *$py.class
 annot_relation_result_concepset_relation.csv
 natural_compounds_with_properties.csv
-
+add_chemical_properties.py
 white_Board_slides/
 standford_class_notes/
 *.DS_Store

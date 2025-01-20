@@ -28,12 +28,15 @@ rule clustering:
     input:
         fingerprints="data/processed_df_{fingerprint_type}.csv"
     output:
-        labels="results/{clustering_algorithm}_labels_{fingerprint_type}.csv"
+        labels="results/{clustering_algorithm}_labels_{fingerprint_type}.csv",
+        intra_cluster_similarity_graph="clustering_validation/{clustering_algorithm}_intra_cluster_tanimoto_similarity_{fingerprint_type}.png"
     shell:
         """
+        mkdir -p results clustering_validation
         python clustering_{wildcards.clustering_algorithm}.py --input {input.fingerprints} \
-        --output {output.labels}
+        --output1 {output.labels} --output2 {output.intra_cluster_similarity_graph}
         """
+
 rule umap_visualization:
     input:
         fingerprints="data/processed_df_{fingerprint_type}.csv",

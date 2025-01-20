@@ -6,18 +6,19 @@ from rdkit.ML.Cluster import Butina
 import argparse
 import pandas as pd
 from rdkit.DataStructs.cDataStructs import CreateFromBitString
+import matplotlib.pyplot as plt
+from matplotlib.lines import Line2D
+from helping_functions import *
 
 def args_parser():
     """Parses command-line arguments for the file path and fingerprinttype """
     parser = argparse.ArgumentParser(
         description=" Getting fingerprint file path and output file path")
     parser.add_argument('--input', type=str, required=True, help= "Path to fingerprint input file")
-    parser.add_argument('--output', type=str, required=True, help="Path to save the output cluster label")
-
+    parser.add_argument('--output1', type=str, required=True, help="Path to save the output cluster label")
+    parser.add_argument('--output2', type=str, required=True, help="Path to save the inter cluster tanimoto similarity graph")
     args = parser.parse_args()
-
     return args
-
 
 class ButinaClustering():
     
@@ -66,24 +67,34 @@ class ButinaClustering():
                 labels[index] = cluster_id
         # print(labels)
         return labels
-
-
+    
 def main():
     args = args_parser()
     file_path = args.input
     processed_df = pd.read_csv(file_path, sep= ',')
+    print(args.output2)
     
     # Transforming the string to rdkit ExplicitBitVec format
     finger_print = processed_df['FingerPrint'].apply(lambda fp: CreateFromBitString(fp))
 
-    print(finger_print)
     butina_clustering = ButinaClustering(finger_print, similarity_threshold=0.87)
     butina_clustering.clustering()
     labels = butina_clustering.get_cluster_labels()
-    print(labels)
+
+    # Group fingerprints by their cluster labels
+    clustered_fps = [[] for _ in range(len(np.unique(labels)))]
+    
+    for i, label in enumerate(labels):
+        clustered_fps[label].append(finger_print[i])
+        
+    # Computing intra-cluster Tanimoto similarities
+    intra_sim = intra_tanimoto(clustered_fps)
+    # excluding cluster consist of two molecules
+    intra_sim= [x for x in intra_sim if len(x) >1]
+    plot_intra_cluster_similarity(intra_sim, args.output2)
     
     # save the cluster labels
-    pd.DataFrame({'cluster': labels}).to_csv(args.output, index = False)
+    pd.DataFrame({'cluster': labels}).to_csv(args.output1, index = False)
     
     
 if __name__==  '__main__':

@@ -94,6 +94,7 @@ class CompoundNameRetriever:
         for name in compound_names:
             try:
                 # Find a synonym for the compound
+                name = name.casefold()
                 synonym = self.synonym_finder.find_synonym(name)
 
                 # Try to retrieve the compound using the original name or synonym

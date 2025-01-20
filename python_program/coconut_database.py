@@ -5,6 +5,7 @@ import  time
 import json
 import os
 import zipfile
+import re
 
 class CoconutDBAPI:
 
@@ -102,7 +103,7 @@ if __name__ == "__main__":
     print(coconut_df.shape)
     print(coconut_df.columns)
     
-    df = pd.read_csv('filtered.csv', delimiter=',')
+    df = pd.read_csv('/Users/eshita-pc/Documents/finding_natural_preservation_for_paint/python_program/last_filteration/after_antifungal_agent_filteration.csv', delimiter=',')
     # # args_smile= next(get_smiles(df['Canonical SMILES']))
     print(df.shape)
     coconut_valid = df
@@ -118,19 +119,35 @@ if __name__ == "__main__":
     print(both_true)
     
     true_smile = coconut_valid[coconut_valid['canonical_smile_valid'] == True]
-    true_smile.to_csv('smile.csv')
+    true_smile.to_csv('last_try/smile.csv',index=False)
     
     
     true_cas = coconut_valid[coconut_valid['cas_valid'] == True]
-    true_cas.to_csv('last_try/cas.csv')
-    true_name = coconut_valid[coconut_valid['name_valid'] == True]
-    true_name.to_csv('last_try/name.csv')
-    print(true_smile[true_smile['CAS Number'].isin(coconut_df['cas'])])
-    print((len(true_smile['CAS Number'])))
-    print(coconut_valid[coconut_valid['name_valid'] == True])
+    true_cas.to_csv('last_try/cas.csv', index=False)
     
-    three_true = coconut_valid[(coconut_valid['canonical_smile_valid'] == True) & (coconut_valid['cas_valid'] == True) & (coconut_valid['name_valid']==True)]
-    print(three_true)
+    true_name = coconut_valid[coconut_valid['name_valid'] == True]
+    true_name.to_csv('last_try/name.csv',index=False)
+        
+    ####checking with hugging face natural compound 
+    hugging_face_np = pd.read_csv('/Users/eshita-pc/Downloads/natural_compounds (1).csv')
+    columns_to_drop = [x for x in hugging_face_np.columns if re.match(r'Unnamed:.*', x)]
+    hugging_face_np = hugging_face_np.drop(columns=columns_to_drop)
+    print(hugging_face_np)
+    
+    check_df = df
+    hugging_face_np['natural_compound_validation_cas']  = hugging_face_np['Compound Name'].isin(true_cas['Compound Name'])
+    hugging_face_np['natural_compound_validation_name']  = hugging_face_np['Compound Name'].isin(true_name['Compound Name'])
+
+    print(hugging_face_np[hugging_face_np['natural_compound_validation_cas']==True])
+    print(hugging_face_np[hugging_face_np['natural_compound_validation_name']==True])
+   
+    
+    # print(true_smile[true_smile['CAS Number'].isin(coconut_df['cas'])])
+    # print((len(true_smile['CAS Number'])))
+    # print(coconut_valid[coconut_valid['name_valid'] == True])
+    
+    # three_true = coconut_valid[(coconut_valid['canonical_smile_valid'] == True) & (coconut_valid['cas_valid'] == True) & (coconut_valid['name_valid']==True)]
+    # print(three_true)
     
     # start_time = time.time()
     # print(start_time)
