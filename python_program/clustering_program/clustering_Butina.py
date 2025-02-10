@@ -9,6 +9,8 @@ from rdkit.DataStructs.cDataStructs import CreateFromBitString
 import matplotlib.pyplot as plt
 from matplotlib.lines import Line2D
 from helping_functions import *
+from rdkit.Chem import Draw
+import os
 
 def args_parser():
     """Parses command-line arguments for the file path and fingerprinttype """
@@ -17,6 +19,9 @@ def args_parser():
     parser.add_argument('--input', type=str, required=True, help= "Path to fingerprint input file")
     parser.add_argument('--output1', type=str, required=True, help="Path to save the output cluster label")
     parser.add_argument('--output2', type=str, required=True, help="Path to save the inter cluster tanimoto similarity graph")
+    parser.add_argument('--fingerprint_type', type=str, required=True, help="Fingerprint type")
+    parser.add_argument('--image_directory', type=str, required=True, help="Clustering image directory path")
+    
     args = parser.parse_args()
     return args
 
@@ -89,13 +94,28 @@ def main():
         
     # Computing intra-cluster Tanimoto similarities
     intra_sim = intra_tanimoto(clustered_fps)
+
+    avg_sim = [np.mean(sim) for sim in intra_sim if len(sim)>0]
     # excluding cluster consist of two molecules
     intra_sim= [x for x in intra_sim if len(x) >1]
+    print(f" {args.fingerprint_type} fingerprint avergae intra similarity: {np.mean(avg_sim)}")
     plot_intra_cluster_similarity(intra_sim, args.output2)
     
     # save the cluster labels
     pd.DataFrame({'cluster': labels}).to_csv(args.output1, index = False)
+    directory = f"{args.image_directory}/Butina/"
+    if not os.path.exists(directory):
+        os.makedirs(directory)
+    #saving cluster_image
     
-    
+    compounds = processed_df['Canonical SMILES'].apply(Chem.MolFromSmiles)
+    compound_name = processed_df['Compound Name']
+    for cluster_id, cluster in enumerate(butina_clustering.clusters_):
+        molecules = [compounds[i] for i in cluster]
+        legends = [str(compound_name[i]) for i in cluster]
+        # Generate and display the grid image for the cluster
+        img= Draw.MolsToGridImage(molecules, legends=legends, molsPerRow=5, returnPNG=False)
+        img.save(f"{directory}/{args.fingerprint_type}_cluster_{cluster_id}.png")
+
 if __name__==  '__main__':
     main()  

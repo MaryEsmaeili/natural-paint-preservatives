@@ -1,6 +1,6 @@
 
 """_summary_
-This script is used to find the initials compound list.
+This script is used to find the initials compound list, filter the duplicate and find the evidence.
 """
 from required_functions import *
 from data_formatting import *
@@ -8,8 +8,6 @@ import json
 from session import *
 import pandas as pd
 from multiprocessing import Pool
-from coconut_database import CoconutDBAPI
-from biocide_filterations import BiocidesFilterations
 import time
     
 
@@ -83,25 +81,6 @@ if __name__ == '__main__':
                      key=lambda x: x['local_mi'], reverse=True)
     object_ids.update([x['object'] for x in results])
 
-    #Ignore this for now
-    # get relation evidence of search_terms concept id and vocabs
-    # Prepare arguments for getting relation evidence
-    # chunks_subjects_id_relations_evidence = list(
-    #     chunk_data(list(concept_ids), chunk_size))
-    # chunks_objects_id_relations_evidence = list(
-    #     chunk_data(list(object_ids), chunk_size))
-    # args_vocabs_relation_evidence = [
-    #     (chunk_subject, chunk_object, session, url, api_key, ret_max)
-    #     for chunk_subject, chunk_object in zip(chunks_subjects_id_relations_evidence, chunks_objects_id_relations_evidence)
-    # ]
-    # # Process  the evidence api for search terms and vocabs
-    # with Pool(5) as p:
-    #     results = p.map(process_relation_evidence,
-    #                     args_vocabs_relation_evidence)
-
-    # evidence_search_term_results = [
-    #     item for sublist in results for item in sublist]
-
     # Prepare arguments for concept set relations with interested bacteria
     chunks_concept_set_relations = list(
         chunk_data(list(object_ids), chunk_size))
@@ -116,26 +95,6 @@ if __name__ == '__main__':
     relation_with_interested_bac = [
         item for sublist in results for item in sublist]
     second_rel_obj_ids = {x['object']: 1 for x in relation_with_interested_bac}
-
-    #Ignore this for now
-    # get relation evidence of for compounds and interested bacteria list
-    # Prepare arguments for the relation evidence
-    # chunks_subjects_id = list(
-    #     chunk_data(list(object_ids), chunk_size))
-    # chunks_objects_id = list(
-    #     chunk_data(list(interested_list), chunk_size))
-    # args_bacteria_relation_evidence = [
-    #     (chunk_subject, chunk_object, session, url, api_key, ret_max,)
-    #     for chunk_subject, chunk_object in zip(chunks_subjects_id, chunks_objects_id)
-    # ]
-    # # Process  the evidence api for search terms and vocabs
-    # with Pool(5) as p:
-    #     results = p.map(process_relation_evidence,
-    #                     args_bacteria_relation_evidence)
-
-    # evidence_compound_bacteria_results = [
-    #     item for sublist in results for item in sublist]
-            
 
     # Combine object ids (subject id for the bacteria relations) with the bacteria relations object id  for annotations
     ids = list(object_ids) + list(second_rel_obj_ids.keys())
@@ -162,9 +121,6 @@ if __name__ == '__main__':
     # dropping the duplicate compound id and only keeping the unique compound
     unique_compound_df = df.drop_duplicates(subset= 'CompoundID').reset_index(drop=True)
     
-    # new 
-    print(unique_compound_df.shape)
-    
     args_bacteria_relation_evidence = [
         (compoind_id, bacteria, session, url, api_key, ret_max,'total_hits')
          for compoind_id, bacteria in zip(unique_compound_df['CompoundID'].to_list(), unique_compound_df['Bacteria'].to_list())
@@ -177,12 +133,11 @@ if __name__ == '__main__':
         item for sublist in results for item in sublist]
     
     evidence_df = pd.DataFrame(evidence)
-    # evidence_df.to_csv('data/evidence.csv')
     
     
     # doing group by compound and bacteria name and put everthing else into the list
     evidence_df['subject_string_normalized'] = evidence_df['subject_string'].str.lower()
-    evidence_df['object_string_normalized'] = evidence_df['object_string'].str.lower()
+    evidence_df['object_string_normalifrom zed'] = evidence_df['object_string'].str.lower()
     grouped_df = evidence_df.groupby(['subject_string_normalized', 'object_string_normalized']).agg(
     pmid_list=('pmid', list),
     subject_hits_list=('subject_hits', list),
@@ -197,22 +152,16 @@ if __name__ == '__main__':
     }, inplace=True)
     
     print(grouped_df.shape)
-    # grouped_df.to_csv('data/grouped_data.csv')
-    
-    #new try 
-    grouped_df.to_csv('last_try/grouped_data.csv')
     
     print(unique_compound_df.shape)
+    
     unique_compound_df['Bacteria Name'] = unique_compound_df['Bacteria Name'].str.lower()
     
     merged_df = pd.merge(unique_compound_df, grouped_df, left_on=['Compound Name','Bacteria Name'],right_on=['subject_string','object_string'], how='inner')
-    # merged_df.to_csv('data/merged_data2.csv')
-    
-        
-    # new try    
-    merged_df.to_csv('last_try/merged_data2.csv')
 
     merged_df.drop(columns=['subject_string','object_string'], inplace=True)
+    
+    merged_df.to_csv(output_file, index=False)
     
     # Updating df with chemical properties:
     chem_properties_df = pd.read_csv(compound_with_properties, delimiter=',')

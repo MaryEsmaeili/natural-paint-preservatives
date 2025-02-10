@@ -2,7 +2,9 @@ file_path: "/Users/eshita-pc/Documents/finding_natural_preservation_for_paint/py
 # "/Users/eshita-pc/Documents/finding_natural_preservation_for_paint/python_program/compounds_with_properties/compound_properties.csv"
 fingerprint_type: ["morgan", "rdkit"]
 clustering_algorithm: ["Butina", "Agglomerative"]
+clustering_directory:  "/Users/eshita-pc/Documents/finding_natural_preservation_for_paint/python_program/clustering_program/clustering_image"
 umap_parameter:
   n_neighbors: [10, 30, 50]
   min_dist: [0.1, 0.2, 0.3]
   n_components: [2, 3]
+

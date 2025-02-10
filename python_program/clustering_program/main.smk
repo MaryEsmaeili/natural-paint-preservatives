@@ -30,12 +30,19 @@ rule clustering:
     output:
         labels="results/{clustering_algorithm}_labels_{fingerprint_type}.csv",
         intra_cluster_similarity_graph="clustering_validation/{clustering_algorithm}_intra_cluster_tanimoto_similarity_{fingerprint_type}.png"
+    params:
+        finger_print_type=lambda wildcards: wildcards.fingerprint_type,
+        cls_image_dir=config['clustering_directory']  
     shell:
         """
+        # Create necessary directories
         mkdir -p results clustering_validation
-        python clustering_{wildcards.clustering_algorithm}.py --input {input.fingerprints} \
-        --output1 {output.labels} --output2 {output.intra_cluster_similarity_graph}
+
+        # Run the Python script for clustering
+        python clustering_{wildcards.clustering_algorithm}.py --input {input.fingerprints} --fingerprint_type {params.finger_print_type} \
+        --output1 {output.labels} --output2 {output.intra_cluster_similarity_graph} --image_directory {params.cls_image_dir}
         """
+
 
 rule umap_visualization:
     input:
