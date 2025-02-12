@@ -39,101 +39,99 @@ if __name__ == '__main__':
     args_free_search = [(word, session, url, api_key, ret_max)
                         for word in new_search_word]
 
-#     # # Process keyword to PMIDs
-#     with Pool(5) as p:
-#         results = p.map(process_keyword_pmid, args_free_search)
+    # # Process keyword to PMIDs
+    with Pool(5) as p:
+        results = p.map(process_keyword_pmid, args_free_search)
 
-#     # Flatten and removing duplicates results
-#     keyword_pmid = set([pmid for sublist in results for pmid in sublist])
+    # Flatten and removing duplicates results
+    keyword_pmid = set([pmid for sublist in results for pmid in sublist])
 
-#     # Chunking PMIDs for concepts processing
-#     chunks_pmid = list(chunk_data(list(keyword_pmid), chunk_size))
-#     args_pmid_concept = [(chunk, session, url, api_key, ret_max)
-#                          for chunk in chunks_pmid]
+    # Chunking PMIDs for concepts processing
+    chunks_pmid = list(chunk_data(list(keyword_pmid), chunk_size))
+    args_pmid_concept = [(chunk, session, url, api_key, ret_max)
+                         for chunk in chunks_pmid]
 
-#     # # Process PMIDs to concepts
-#     with Pool(5) as p:
-#         results = p.map(process_pmid_concept, args_pmid_concept)
+    # # Process PMIDs to concepts
+    with Pool(5) as p:
+        results = p.map(process_pmid_concept, args_pmid_concept)
 
-#     concept_ids = set()
-#     for pmids_2_concepts in results:
-#         if pmids_2_concepts:
-#             concept_ids.update(sum(pmids_2_concepts, []))
+    concept_ids = set()
+    for pmids_2_concepts in results:
+        if pmids_2_concepts:
+            concept_ids.update(sum(pmids_2_concepts, []))
 
-#     concept_ids.update(added_concept_id)
+    concept_ids.update(added_concept_id)
 
-#     # Prepare arguments for concept set vocab relations
-#     chunks_concept_set_vocab_relations = list(
-#         chunk_data(list(added_concept_id), chunk_size))
-#     args_conceptset_relation_vocabs = [
-#         (chunk, session, url, api_key, ret_max, vocab_id) for chunk in chunks_concept_set_vocab_relations
-#     ]
+    # Prepare arguments for concept set vocab relations
+    chunks_concept_set_vocab_relations = list(
+        chunk_data(list(added_concept_id), chunk_size))
+    args_conceptset_relation_vocabs = [
+        (chunk, session, url, api_key, ret_max, vocab_id) for chunk in chunks_concept_set_vocab_relations
+    ]
 
-#     # Process concept set vocab relations
-#     with Pool(5) as p:
-#         results = p.map(process_concepset_relation_vocabs,
-#                         args_conceptset_relation_vocabs)
+    # Process concept set vocab relations
+    with Pool(5) as p:
+        results = p.map(process_concepset_relation_vocabs,
+                        args_conceptset_relation_vocabs)
 
-#     relation_with_vocabs = [item for sublist in results for item in sublist]
-#     object_ids = set()
-#     results = sorted(relation_with_vocabs,
-#                      key=lambda x: x['local_mi'], reverse=True)
-#     object_ids.update([x['object'] for x in results])
+    relation_with_vocabs = [item for sublist in results for item in sublist]
+    object_ids = set()
+    results = sorted(relation_with_vocabs,
+                     key=lambda x: x['local_mi'], reverse=True)
+    object_ids.update([x['object'] for x in results])
 
-#     # Prepare arguments for concept set relations with interested bacteria
-#     chunks_concept_set_relations = list(
-#         chunk_data(list(object_ids), chunk_size))
-#     args_conceptset_relation = [(chunk, session, url, api_key, ret_max, interested_list)
-#                                 for chunk in chunks_concept_set_relations]
+    # Prepare arguments for concept set relations with interested bacteria
+    chunks_concept_set_relations = list(
+        chunk_data(list(object_ids), chunk_size))
+    args_conceptset_relation = [(chunk, session, url, api_key, ret_max, interested_list)
+                                for chunk in chunks_concept_set_relations]
 
-#     # Process concept set relations with interested bacteria
-#     with Pool(5) as p:
-#         results = p.map(process_concepset_relation_bacteria,
-#                         args_conceptset_relation)
+    # Process concept set relations with interested bacteria
+    with Pool(5) as p:
+        results = p.map(process_concepset_relation_bacteria,
+                        args_conceptset_relation)
 
-#     relation_with_interested_bac = [
-#         item for sublist in results for item in sublist]
-#     second_rel_obj_ids = {x['object']: 1 for x in relation_with_interested_bac}
+    relation_with_interested_bac = [
+        item for sublist in results for item in sublist]
+    second_rel_obj_ids = {x['object']: 1 for x in relation_with_interested_bac}
 
-#     # Combine object ids (subject id for the bacteria relations) with the bacteria relations object id  for annotations
-#     ids = list(object_ids) + list(second_rel_obj_ids.keys())
-#     chunk_data_annot = list(chunk_data(ids, chunk_size))
+    # Combine object ids (subject id for the bacteria relations) with the bacteria relations object id  for annotations
+    ids = list(object_ids) + list(second_rel_obj_ids.keys())
+    chunk_data_annot = list(chunk_data(ids, chunk_size))
 
-#     args_annotation = [(chunk, session, url, payload, ret_max)
-#                        for chunk in chunk_data_annot]
+    args_annotation = [(chunk, session, url, payload, ret_max)
+                       for chunk in chunk_data_annot]
 
-#     # Process annotations
-#     with Pool(5) as p:
-#         results = p.map(process_annotation, args_annotation)
+    # Process annotations
+    with Pool(5) as p:
+        results = p.map(process_annotation, args_annotation)
 
-#     annotation_results = {}
-#     for result in results:
-#         annotation_results.update(result)
+    annotation_results = {}
+    for result in results:
+        annotation_results.update(result)
 
-#     relation_with_interested_bac = sorted(relation_with_interested_bac, key= lambda x: x['local_mi'], reverse=True)
-#     relation_with_vocabs = sorted(relation_with_vocabs, key= lambda x: x['local_mi'], reverse=True)
+    relation_with_interested_bac = sorted(relation_with_interested_bac, key= lambda x: x['local_mi'], reverse=True)
+    relation_with_vocabs = sorted(relation_with_vocabs, key= lambda x: x['local_mi'], reverse=True)
     
-#    # data filteration for getting the compound
-#     df = data_filteration(relation_with_interested_bac,
-#                      annotation_results,relation_with_vocabs)
-    df = pd.read_csv('data_last/compound_list.csv', sep ='\t')
+   # data filteration for getting the compound
+    df = data_filteration(relation_with_interested_bac,
+                     annotation_results,relation_with_vocabs)
     
     # dropping the duplicate compound id and only keeping the unique compound
     unique_compound_df = df.drop_duplicates(subset= 'CompoundID').reset_index(drop=True)
     
-    # args_bacteria_relation_evidence = [
-    #     (compoind_id, bacteria, session, url, api_key, ret_max,'total_hits')
-    #      for compoind_id, bacteria in zip(unique_compound_df['CompoundID'].to_list(), unique_compound_df['Bacteria'].to_list())
-    # ]
-    # with Pool(5) as p:
-    #     results = p.map(process_relation_evidence, args_bacteria_relation_evidence)
+    args_bacteria_relation_evidence = [
+        (compoind_id, bacteria, session, url, api_key, ret_max,'total_hits')
+         for compoind_id, bacteria in zip(unique_compound_df['CompoundID'].to_list(), unique_compound_df['Bacteria'].to_list())
+    ]
+    with Pool(5) as p:
+        results = p.map(process_relation_evidence, args_bacteria_relation_evidence)
         
-    # # flatten the results
-    # evidence = [
-    #     item for sublist in results for item in sublist]
+    # flatten the results
+    evidence = [
+        item for sublist in results for item in sublist]
     
-    # evidence_df = pd.DataFrame(evidence)
-    evidence_df = pd.read_csv("/Users/eshita-pc/Documents/finding_natural_preservation_for_paint/src/data_last/evidence.csv", sep=',')
+    evidence_df = pd.DataFrame(evidence)
     
     # doing group by compound and bacteria name and put everthing else into the list
     evidence_df['subject_string_normalized'] = evidence_df['subject_string'].str.lower()
@@ -163,48 +161,4 @@ if __name__ == '__main__':
     
     merged_df.to_csv(output_file, index=False)
     
-    
-    
-
-
-
-
-    
-    
-    # l = ','.join([str(i) for i in merged_df['pmid_list']])
-    # compound_name = ','.join([i for i in merged_df['Compound Name'].tolist()])
-    # pubmed_links = f'<a href="https://pubmed.ncbi.nlm.nih.gov/{l}/" target="_blank">PubMed Link</a>'
-    # google_link = f'<a href="https://www.google.nl/search?q={compound_name}+antimicrobial" target="_blank">Google Link</a>'
-    # scholar_link = f'<a href="https://scholar.google.com/scholar?hl=nl&as_sdt=0%2C5&q={compound_name}+antimicrobial&btnG=" target="_blank">Scholar Link</a>'
-    
-
-    
-    # print(pubmed_links)
-    # print(google_link)
-    # print(scholar_link)
-    
-    # db = CoconutDBAPI(coconut_url, email, password)
-    
-    # chunk_data_smiles = list(chunk_data(filter_biocide.df['Canonical SMILES'].tolist(), 1))
-    
-    # args_smile= next(get_smiles(filter_biocide.df['Canonical SMILES']))
-    
-    # print(filter_biocide.df.shape[0])
-    
-    # # print(args_smile)
-    # allresults = []
-    # # for smile in filter_biocide.df['Canonical SMILES']:
-    # #     allresults.extend(db.get_smiles(smile))
-    # start_time = time.time()
-    # print(start_time)
-    # with Pool(5) as p:
-    #     results = p.map(db.get_smiles, filter_biocide.df['Canonical SMILES'].tolist())
-    # # flatten the results
-    # results = [res for res in results if res is not None]
-    # result = [item for sublist in results for item in sublist]
-    # print(f"End_time: {time.time()-start_time}")
-    # print(result)
-    # print(len(result))
-    # with open('res.json','w') as file:
-    #     json.dump(result,file)
     

@@ -232,9 +232,13 @@ dependencies:
       - colorama==0.4.6
       - deprecated==1.2.15
       - excel==1.0.1
+      - filelock==3.17.0
+      - fsspec==2025.2.0
+      - huggingface-hub==0.28.1
       - joblib==1.4.2
       - llvmlite==0.43.0
       - mendeleev==0.20.1
+      - mpmath==1.3.0
       - networkx==3.4.2
       - numba==0.60.0
       - numpy==2.0.0
@@ -243,10 +247,15 @@ dependencies:
       - pyfiglet==0.8.post1
       - pynndescent==0.5.13
       - pysam==0.22.0
+      - regex==2024.11.6
+      - safetensors==0.5.2
       - scikit-learn==1.6.0
       - scipy==1.14.1
       - seaborn==0.13.2
       - soupsieve==2.6
+      - sympy==1.13.1
       - threadpoolctl==3.5.0
+      - tokenizers==0.21.0
+      - torch==2.5.1
+      - transformers==4.48.0
       - umap-learn==0.5.7
-
