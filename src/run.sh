@@ -1,3 +1,4 @@
+#!/bin/bash
 python finding_compound.py 
 python add_compound_properties_pubchem.py
 python data_combining.py

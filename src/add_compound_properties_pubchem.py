@@ -173,7 +173,7 @@ class CompoundNameRetriever:
 
 # Main section
 if __name__ == "__main__":
-    compound_file_path = 'data/data/compound_list.csv'  # Input file
+    compound_file_path = 'data/compound_list.csv'  # Input file
     output_file_path = 'data/compound_properties.csv'  # Output file
 
     retriever = CompoundNameRetriever()

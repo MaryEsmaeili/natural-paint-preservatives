@@ -22,7 +22,7 @@ def main():
     refer_url = app_json['refer_url']
     chunk_size = 400
     
-    # Session started
+    # Session startedclea
     session, payload = session_start(api_key, url, refer_url)
 
     # Setting the maximum results to a large number so that every result is gathered
