@@ -36,7 +36,7 @@ methods.
 - **`natural_compound_output_file`**: The output file path for the list of natural compounds after processing.
 - **`functional_group`**: The file where the data with functional groups for compounds is stored.
 - **`merged_dataset`**: The file path where the dataset of natural compounds is merged with additional properties, such as chemical and biological attributes. The final processed dataset is saved at this location for further compound selection.
-- 
+  
 ### Python Scripts
 - **`data_prep.py`**: Contains classes for loading, splitting, and preprocessing the dataset.
 - **`data_main.py`**: Loads the dataset, splits it, and trains the machine learning model.
