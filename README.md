@@ -37,21 +37,36 @@ methods.
 - **`functional_group`**: The file where the data with functional groups for compounds is stored.
 - **`merged_dataset`**: The file path where the dataset of natural compounds is merged with additional properties, such as chemical and biological attributes. The final processed dataset is saved at this location for further compound selection.
   
-### Python Scripts
-- **`data_prep.py`**: Contains classes for loading, splitting, and preprocessing the dataset.
-- **`data_main.py`**: Loads the dataset, splits it, and trains the machine learning model.
-- **`model_train.py`**: Contains the class responsible for training the model and saving it for future predictions.
-- **`model_server.py`**: A Flask server that serves pre-trained anomaly detection model predictions.
-- **`data_server.py`**: A Flask server serving preprocessed, transformed, and scaled data through a RESTful API.
-- **`graph_plot.py`**: Contains functions for creating graphs of sensor data and filtering data based on machine status.
-- **`plot_server.py`**: A Flask server that serves graph images of the required sensor names through a RESTful API.
-- **`scheduler.py`**: Automates the data processing pipeline with scheduled tasks, including API calls for data transformations, predictions, and visualizations.
-- **`task.py`**: Contains helper functions and task lists that the scheduler uses.
+### Python Files
+- **`HuggingFace.py`**: Identifies natural compounds after filtration using the ChemBERTa model.
+- **`add_compound_properties_pubchem.py`**: Retrieves and integrates compound properties from PubChem. 
+- **`antifungal_agent_finteration.py`**: Filters compounds based on antifungal agent datasets.
+- **`api_call_functions.py`**: Contains functions for making API requests to Tenwise API.  
+- **`biocide_filterations.py`**: Filters compounds based on EU and NL biocide list.  
+- **`california_hazzard_comp_filteration.py`**: Filters out hazardous compounds based on datasets from the California Office of Environmental Health Hazard Assessment. 
+- **`cluster_antimicrobial.ipynb`**: Jupyter Notebook for clustering antimicrobial compounds based on similarity.  
+- **`coconut_database.py`**: Checks whether a compound is listed in the Coconut Natural Products database.
+- **`create_antimicrobial.py`**: Generates a refined dataset of antimicrobial compounds.  
+- **`data_filteration.py`**: Applies specific criteria to filter the initial dataset  
+- **`data_formatting.py`**: Formats and standardizes the API result structure for downstream processing.  
+- **`finding_compound.py`**: Extracts compounds from PubMed using the Tenwise API to create the initial dataset.  
+- **`finding_functional_group.py`**: Identifies and categorizes functional groups in the compounds.  
+- **`merge_data_with_hugging_face.py`**: Merges extracted compound data with ChemBERTa-predicted natural compounds. 
+- **`plot_data.py`**: Generates visualizations to display compound distribution and results from each filtration step. 
+- **`required_functions.py`**: Contains utility functions used throughout the project.  
+- **`result_analysis.ipynb`**: Jupyter Notebook for selecting the final results of compound selection.  
+- **`session.py`**: Manages session handling for API interactions.  
+- **`sugar_compound_filteration.py`**: Filters out sugar-related compounds from the dataset.  
+- **`sugar_list_scrap.py`**: Scrapes a list of common sugar-related compounds from external sources.  
+
 
 ### Scripts
 - **`run.sh`**: A bash script to run the entire application. Ensure it’s executable before running.
-
-
+### Image
+- **`compounds_after_filteration.png`**: Visualization showing compound distribution after filtration steps.
+### Directories
+- **clustering_program**: Contains a workflow management program for executing the clustering process.
+- 
 ## Installation Instructions
 ### 1. Clone the Repository and Set Up Dependencies: 
 Follow the below steps  to clone the repository and set up the dependencies.
@@ -91,13 +106,11 @@ The diagram below outlines the overall workflow:
 ![Workflow Diagram](https://github.com/eshita53/Discovering-natural-compounds-for-paint-preservation-through-pubMed-mining/blob/main/src/workflow_diagram/workflow_diagram.png)
 
 ## Running the Application
-### Automatic Execution
+
 Run the following command to start the application: 
 ```bash
 ./run.sh
 ```
-### Manual Execution
-Run the `{file_name}.py` script to execute the desired script. 
 
 ## References
 - **Tenwise API:** Tenwise Service. (2025). [Tenwise API](https://apimlqv2.tenwiseservice.nl/html/)
