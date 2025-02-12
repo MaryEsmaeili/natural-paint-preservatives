@@ -62,7 +62,7 @@ chmod +x run.sh
 - **`script.sh`**: A bash script to run the entire application. Ensure it’s executable before running.
 
 ## Project Working Process
-This project automates a data processing pipeline using a combination of data transformation, machine learning, and visualization components. The sequence diagram below outlines the overall workflow.
+This project extracts compounds from PubMed using Tenwise API, apply filteration to narrow down the list, use ChemBERTa for finding natural compounds and use some criteria to select some compounds that are natural and have antimicrobial properties..  The diagram below outlines the overall workflow.
 ![image](https://github.com/eshita53/Discovering-natural-compounds-for-paint-preservation-through-pubMed-mining/blob/main/src/workflow_diagram/workflow_diagram.png)[^1]
 
 
@@ -81,4 +81,9 @@ Run the following command to start the application: `./script.sh`
 ### Testing the Application
 - **Test Files**: Use the two split datasets (July and August) to test the application. Place one of these files in the **input directory** to test the system.
 - **Expected Outputs**: Processed data files will appear in the **output directory**, and corresponding images will be saved in the **image directory**.
+
+# References
+- **Tenwise API:** Tenwise Service. (2025). [Tenwise API](https://apimlqv2.tenwiseservice.nl/html/)
+- **PubMed:** National Library of Medicine. [PubMed](https://pubmed.ncbi.nlm.nih.gov/)
+
 
