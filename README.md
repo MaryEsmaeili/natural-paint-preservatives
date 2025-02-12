@@ -87,12 +87,13 @@ chmod +x run.sh
 ```
 
 ## Project Working Process
-# Project Overview
 
-This project extracts compounds from PubMed using the **Tenwise API** ([Tenwise API, 2025](https://apimlqv2.tenwiseservice.nl/html/)), applies filtration to narrow down the list, uses **ChemBERTa** for finding natural compounds, and applies some criteria to select compounds that are natural and have antimicrobial properties. The diagram below outlines the overall workflow.
+This project extracts compounds from **PubMed** using the **Tenwise API**, applies filtration to narrow down the list, uses **ChemBERTa** to identify natural compounds, and applies various clustering algorithms to group compounds based on similarities. Finally, specific criteria are applied to select compounds that are both natural and possess antimicrobial properties.  
 
+The diagram below outlines the overall workflow:  
 
-![image](https://github.com/eshita53/Discovering-natural-compounds-for-paint-preservation-through-pubMed-mining/blob/main/src/workflow_diagram/workflow_diagram.png)[^1]
+![Workflow Diagram](https://github.com/eshita53/Discovering-natural-compounds-for-paint-preservation-through-pubMed-mining/blob/main/src/workflow_diagram/workflow_diagram.png)
+
 
 
 
