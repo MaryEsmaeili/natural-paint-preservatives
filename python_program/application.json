@@ -8,11 +8,24 @@
     "concept_id": ["ANTIM_0001", "ANTIM_0002", "ANTIM_0003", "ANTIM_0004", "ANTIM_0005", "ANTIM_0006", "ANTIM_0007", "ANTIM_0008", "ANTIM_0009"],
     "new_search_word" : ["antimicrobic", "anti-microbial","fungicidal agent", "antimicrobial agents", "antimicrobial compounds", "natural antimicrobials", "antifungal agents","essential oils"],
     "output_file": "data/compound_list.csv",
-    "compound_with_properties": "compounds_with_properties/compound_properties.csv",
+    "compound_with_properties": "data/compound_properties.csv",
+    "compound_with_chem_properties": "data/compound_chem_properties.csv",
+
     "eu_biocide": "biocide/art_95_list_en.xlsx",
     "coconut_url": "https://coconut.naturalproducts.net/",
     "email" : "",
     "password" : "",
     "nl_biocide" : "biocide/Biocides_BPR_name-CID-CAS-numbers.txt",
-    "synthetic_data": "synthetic_data/non_natural_products.txt"
+    "synthetic_data": "synthetic_data/non_natural_products.txt",
+    "coconut_database_file": "coconut/coconut_complete-10-2024.csv.zip",
+    "coconut_database_output_file": "coconut/",
+    "pmid_clf": "data/pmid_clf.csv",
+    "hazzardous_chem": "/Users/eshita-pc/Documents/finding_natural_preservation_for_paint/python_program/california_hazzard_assesment/PubChemAnnotations_California Office of Environmental Health Hazard Assessment (OEHHA)_heading=Record Description.json",
+    "antifungal_agent": "/Users/eshita-pc/Documents/finding_natural_preservation_for_paint/python_program/Antifungal_agent_and_medicine_datasets/Antifungal_agent_and_known_medicine.xlsx",
+
+    "hazzardous_filtereation": "data/after_hazzard_chem_filteration.csv",
+    "antifungal_filteration": "data/after_antifungal_agent_filteration.csv",
+    "sugar_compound_filteration": "data/after_sugar_filtered_data.csv",
+    "natural_compound_output_file": "data/natural_compounds.csv",
+    "functional_group": "data/with_functional_groups.csv"
 }

@@ -17,8 +17,6 @@ def min_max_scaling_column(df, column_name):
 def main():
     # G = nx.Graph()
     new_filtered_data = pd.read_csv('last_filteration/after_hazzard_chem_filteration.csv')
-    
-    
     # checking the synonyms:
     
     new_filtered_data['Synonym'] = new_filtered_data['Synonym'].apply(lambda x: x.casefold())

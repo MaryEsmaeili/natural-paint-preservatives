@@ -2,6 +2,7 @@ import pandas as pd
 import matplotlib.pyplot as plt
 import numpy as np
 
+ # These data are colected manually by checking the files after each steps
 data = {
     "Filter Criteria": [
         "Initial Data", "Single relationship with bacteria", 
@@ -18,7 +19,7 @@ plt.figure(figsize=(10,6))
 plt.barh(df['Filter Criteria'], df['Number of Compounds'], color='skyblue')
 plt.xlabel('Number of Compounds (log scale)')
 plt.ylabel('Name of the steps')
-# plt.title('Number of Compounds and Their Filtration Criteria')
+plt.title('Number of Compounds and Their Filtration Criteria')
 
 plt.gca().invert_yaxis()  #
 plt.tight_layout()

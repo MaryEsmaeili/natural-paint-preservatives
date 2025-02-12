@@ -30,7 +30,7 @@ def main():
     sugar_list.extend(sugar_terms)
 
     df = pd.DataFrame({'Sugar_based_Compound_list': sugar_list})
-    df.to_csv('last_filteration/sugar_list.csv', index=False)
+    df.to_csv('data/sugar_list.csv', index=False)
 
 
 if __name__ == "__main__":

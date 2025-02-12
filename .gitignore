@@ -20,6 +20,7 @@ develop-eggs/
 dist/
 downloads/
 data_prev2
+data_old
 eggs/
 .eggs/
 lib/
@@ -36,12 +37,13 @@ MANIFEST
 data/
 prev_main.py
 check.py
+data_last/
 # PyInstaller
 #  Usually these files are written by a python script from a template
 #  before PyInstaller builds the exe, so as to inject date/other infos into it.
 *.manifest
 *.spec
-
+prev_filteration.py
 # Installer logs
 pip-log.txt
 pip-delete-this-directory.txt

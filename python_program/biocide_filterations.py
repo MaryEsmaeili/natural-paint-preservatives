@@ -37,15 +37,3 @@ class BiocidesFilterations:
         print(self.df.shape[0])
         print(self.df['CAS Number'])
         
-# if __name__ == "__main__":
-#     df = pd.read_csv('chem.csv', delimiter=',')
-#     print(df)
-#     eu_biocide = "biocide/art_95_list_en.xlsx"
-#     nl_biocide =  "biocide/Biocides_BPR_name-CID-CAS-numbers.txt"
-#     print(eu_biocide,nl_biocide)
-#     bf = BiocidesFilterations(df, eu_biocide, nl_biocide)
-#     print(bf.biocide_eu['CAS no.'])
-    
-#     with open('cas.txt','w') as file:
-#         file.write(" ".join(bf.df['CAS Number'])+ "\n")
-#         file.write(" ".join(bf.biocide_eu['CAS no.']) + "\n")

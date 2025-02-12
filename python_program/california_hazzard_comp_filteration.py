@@ -9,13 +9,13 @@ def get_json(file_name):
     return file_data
 
 def main():
-    
-    new_filtered_data = pd.read_csv('last_filteration/new-filtered_data.csv')
-    hazzard_file = get_json('/Users/eshita-pc/Documents/finding_natural_preservation_for_paint/python_program/california_hazzard_assesment/PubChemAnnotations_California Office of Environmental Health Hazard Assessment (OEHHA)_heading=Record Description.json')
+    app_json = get_json('application.json')
+    new_filtered_data = pd.read_csv(app_json('pmid_clf'))
+    hazzard_file = app_json['hazzardous_chem']
     names = [entry["Name"].casefold() for entry in hazzard_file["Annotations"]["Annotation"]]  # case-insensitive matching
     new_filtered_data['hazzard_chem'] = new_filtered_data['Compound Name'].isin(names)
-    print(new_filtered_data[new_filtered_data['hazzard_chem'] == False])
-    new_filtered_data[new_filtered_data['hazzard_chem'] == False].to_csv('last_filteration/after_hazzard_chem_filteration.csv')
+    
+    new_filtered_data[new_filtered_data['hazzard_chem'] == False].to_csv('data/after_hazzard_chem_filteration.csv', index = False)
     
 if __name__=="__main__":
     main()

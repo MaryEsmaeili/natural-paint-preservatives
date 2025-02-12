@@ -1,5 +1,12 @@
 import pandas as pd
 from rdkit import Chem
+import json
+
+def get_json(file_name):
+    """Load JSON data from a file."""
+    with open(file_name) as file:
+        file_data = json.load(file)
+    return file_data
 
 def find_functional_groups(smiles, priority_order, functional_group_smarts):
     try:
@@ -249,21 +256,19 @@ def main():
         'Plant_extract',
         'Polymer'
     ]
+    
+    app_json = get_json('application.json')
 
-    new_filtered_data = pd.read_csv(
-        'last_filteration/after_antifungal_agent_filteration.csv')
+    output_file = app_json['functional_group']
+
+    
+    new_filtered_data = pd.read_csv(app_json('natural_compound_output_file'))
 
     new_filtered_data['Functional_Groups'] = new_filtered_data['Canonical SMILES'].apply(
         lambda x: find_functional_groups(
             x, priority_order, functional_group_smarts)
     )
-    new_filtered_data.to_csv(
-        'last_filteration/with_functional_groups.csv', index=False)
-
-    filtered_data = pd.read_csv('last_filteration/with_functional_groups.csv')
-    compounds_groups = new_filtered_data[
-        filtered_data['Functional_Groups'] == 'No matching functional group found']
-    print(len(compounds_groups['Compound Name'].tolist()))
+    new_filtered_data.to_csv(output_file, index=False)
 
 if __name__ == "__main__":
     main()

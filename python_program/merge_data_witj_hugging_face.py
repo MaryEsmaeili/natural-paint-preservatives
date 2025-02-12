@@ -1,7 +1,11 @@
+"""
+This script  w
+
+"""
 import pandas as pd
 import re
 def main():
-    filtered_data = pd.read_csv('last_filteration/with_functional_groups.csv')
+    filtered_data = pd.read_csv('data/with_functional_groups.csv')
     hugging_face_np = pd.read_csv('/Users/eshita-pc/Downloads/natural_compounds (1).csv')
     columns_to_drop = [x for x in hugging_face_np.columns if re.match(r'Unnamed:.*', x)]
     hugging_face_np = hugging_face_np.drop(columns=columns_to_drop)
