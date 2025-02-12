@@ -49,7 +49,7 @@ methods.
 - **`task.py`**: Contains helper functions and task lists that the scheduler uses.
 
 ### Scripts
-- **`script.sh`**: A bash script to run the entire application. Ensure it’s executable before running.
+- **`run.sh`**: A bash script to run the entire application. Ensure it’s executable before running.
 
 
 ## Installation Instructions
