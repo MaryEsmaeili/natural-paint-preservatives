@@ -66,7 +66,7 @@ methods.
 - **`compounds_after_filteration.png`**: Visualization showing compound distribution after filtration steps.
 ### Directories
 - **clustering_program**: Contains a workflow management program for executing the clustering process.
-- 
+
 ## Installation Instructions
 ### 1. Clone the Repository and Set Up Dependencies: 
 Follow the below steps  to clone the repository and set up the dependencies.
