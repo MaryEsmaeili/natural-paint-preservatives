@@ -94,8 +94,10 @@ The diagram below outlines the overall workflow:
 ## Running the Application
 
 ### Automatic Execution
-Run the following command to start the application: `./run.sh`
-
+Run the following command to start the application: 
+```bash
+./run.sh
+```
 
 ### Manual Execution
 1. First, execute the `python data_main.py` script to load the dataset, split it, train the model, and save it for future use.
