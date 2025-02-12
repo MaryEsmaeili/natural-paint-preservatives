@@ -85,24 +85,20 @@ Note: Always ensure the environment is activated before executing any script.
 ```bash
 chmod +x run.sh
 ```
-
 ## Project Working Process
 This project extracts compounds from **PubMed** using the **Tenwise API**, applies filtration to narrow down the list, uses **ChemBERTa** to identify natural compounds, and applies various clustering algorithms to group compounds based on similarities. Finally, specific criteria are applied to select compounds that are both natural and possess antimicrobial properties. 
 The diagram below outlines the overall workflow:  
 ![Workflow Diagram](https://github.com/eshita53/Discovering-natural-compounds-for-paint-preservation-through-pubMed-mining/blob/main/src/workflow_diagram/workflow_diagram.png)
 
 ## Running the Application
-
 ### Automatic Execution
 Run the following command to start the application: 
 ```bash
 ./run.sh
 ```
-
 ### Manual Execution
-1. First, execute the `python data_main.py` script to load the dataset, split it, train the model, and save it for future use.
-2. Execute the `python data_server.py`, `python model_server.py`, and `python plot_server.py` scripts to run the Data Manager, Model, and Plotter servers in the background.
-3. Run the `python scheduler.py` script to start the entire working process.
+Run the `{file_name}.py` script to execute the desired script. 
+
 ## References
 - **Tenwise API:** Tenwise Service. (2025). [Tenwise API](https://apimlqv2.tenwiseservice.nl/html/)
 - **PubMed:** National Library of Medicine. [PubMed](https://pubmed.ncbi.nlm.nih.gov/)
