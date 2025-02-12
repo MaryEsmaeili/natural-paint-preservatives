@@ -5,7 +5,7 @@ natural antimicrobial preservatives in waterborne paints. This study presents a 
 approach to identify potential natural compounds for paint preservation using computational
 methods. 
 ## Installation Instructions
-1. **Clone the Repository and Set Up Dependencies**: Follow the below steps  to clone the repository and set up the dependencies.
+### 1 Clone the Repository and Set Up Dependencies: Follow the below steps  to clone the repository and set up the dependencies.
 
 #### Clone the repository:
 ```bash
