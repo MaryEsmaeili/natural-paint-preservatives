@@ -4,46 +4,39 @@ The increasing demand for environmentally sustainable solutions has highlighted 
 natural antimicrobial preservatives in waterborne paints. This study presents a systematic
 approach to identify potential natural compounds for paint preservation using computational
 methods. 
-## Installation Instructions
-### 1 Clone the Repository and Set Up Dependencies: 
-Follow the below steps  to clone the repository and set up the dependencies.
 
-#### Clone the repository:
-```bash
-git clone https://github.com/eshita53/Discovering-natural-compounds-for-paint-preservation-through-pubMed-mining
-```
-#### Navigate to the project directory:
-```bash
-cd Discovering-natural-compounds-for-paint-preservation-through-pubMed-mining
-```
-#### Set up the environment (using Conda):
-The next step is to configure your environment. The Conda package manager is used in this tutorial. Please ensure that Conda or Miniconda are properly installed and configured on your system. Run the following command inside the folder to create the environment:
-```bash
-conda env create -f environment.yml
-```
-#### Activate the environment::
-```bash
-conda activate paint
-```
-Note: Always ensure the environment is activated before executing any script.
-
-### 2 Set Up Configuration: 
-   - Edit the **`application.json`** file to specify your dataset path and output directories.
-### 3 Make Script Executable: 
-   - If not already executable, run the following command to 
-```bash
-chmod +x run.sh
-```
 ## Files and Directories
 ### Configuration Files
-- **`application.json`**: This key configuration file allows you to customize various aspects of the pipeline:
-  - **Input Directory**: Specifies the directory where new data files are placed for processing.
-  - **Output Directory**: Defines the directory where processed data and predictions are saved.
-  - **Image Directory**: Indicates the directory where visualizations of the sensor data are stored.
-  - **Anomaly Detection Algorithm**: The algorithm (e.g., One-Class SVM) that will be used to fit the data.
-  - **Sensor Names**: Provides a list of sensor names that should be visualized.
-  - **Check Interval**: Sets the time interval (in seconds) for how often the input directory should be checked for new files.
-
+- **`application.json`**: This key configuration file allows you to specify various settings, dataset path, and parameters for the pipeline, enabling customization of data processing, filtering, and storage. The configuration includes details such as:
+- **`api_key`**: The API key used to authenticate requests to the Tenwise API.
+- **`base_url`**: Specifies the base URL for the Tenwise API endpoint.
+- **`refer_url`**: Provides the reference URL for the Tenwise API, used for making queries.
+- **`vocab`**: A list of ontology codes that define the vocabulary for the data extraction process.
+- **`interested_bacteria_list`**: A list of bacteria taxonomic IDs that are commonly associated with paint degradation.
+- **`concept_id`**: A list of concept IDs representing antimicrobial concepts that will be used in filtering the data.
+- **`new_search_word`**: A list of search terms related to antimicrobial compounds, including "antimicrobic", "anti-microbial", "fungicidal agent", and others.
+- **`output_file`**: The path to the file where the initial list of compounds is saved.
+- **`compound_with_properties`**: Specifies the file path where compound properties are stored.
+- **`compound_with_chem_properties`**: Defines the file path for saving compound chemical properties after extracting from PubChem.
+- **`eu_biocide`**: The path to the EU biocide list in Excel format.
+- **`coconut_url`**: URL to access the Coconut Natural Products database.
+- **`email`**: The email address associated with the coconut database account.
+- **`password`**: The password associated with the with the coconut database account.
+- **`nl_biocide`**: The path to the Dutch biocide list in text format.
+- **`coconut_database_file`**: Path to the Coconut Natural Products database file (compressed CSV format).
+- **`coconut_database_output_file`**: The directory where processed Coconut database output files are saved.
+- **`pmid_clf`**: File path for saving PubMed classification data.
+-  **`scraped_sugar_list`**: The file path where the list of sugar-related compounds, scraped from external sources, is stored. The data will be saved in CSV format for further processing.
+- **`hazzardous_chem`**: The file path for the hazardous chemical data, used for hazardous chemical filtering.
+- **`antifungal_agent`**: The file path for antifungal agent and medicine datasets.
+- **`coconut_csv_hugging_face`**: The path to the Coconut CSV file used in the chemBERTA model for finding natural compounds from filtered data.
+- **`hazzardous_filtereation`**: Specifies the path for the file that stores the data after filtering for hazardous chemicals.
+- **`antifungal_filteration`**: Defines the path for the file after antifungal agent filtering.
+- **`sugar_compound_filteration`**: The file path for storing data after sugar-related compounds have been filtered.
+- **`natural_compound_output_file`**: The output file path for the list of natural compounds after processing.
+- **`functional_group`**: The file where the data with functional groups for compounds is stored.
+- **`merged_dataset`**: The file path where the dataset of natural compounds is merged with additional properties, such as chemical and biological attributes. The final processed dataset is saved at this location for further compound selection.
+  
 ### Python Scripts
 - **`data_prep.py`**: Contains classes for loading, splitting, and preprocessing the dataset.
 - **`data_main.py`**: Loads the dataset, splits it, and trains the machine learning model.
@@ -58,55 +51,51 @@ chmod +x run.sh
 ### Scripts
 - **`script.sh`**: A bash script to run the entire application. Ensure it’s executable before running.
 
+
+## Installation Instructions
+### 1. Clone the Repository and Set Up Dependencies: 
+Follow the below steps  to clone the repository and set up the dependencies.
+
+#### Clone the repository:
+Using the following command clone the repository.
+```bash
+git clone https://github.com/eshita53/Discovering-natural-compounds-for-paint-preservation-through-pubMed-mining
+```
+#### Navigate to the project directory:
+Then go to the folder that contains the repository contents.
+```bash
+cd Discovering-natural-compounds-for-paint-preservation-through-pubMed-mining
+```
+#### Set up the environment (using Conda):
+The next step is to configure your environment. The Conda package manager is used in this tutorial. Please ensure that Conda or Miniconda are properly installed and configured on your system. Run the following command inside the folder to create the environment:
+```bash
+conda env create -f environment.yml
+```
+#### Activate the environment:
+Use the following command to activate the environment.
+```bash
+conda activate paint
+```
+Note: Always ensure the environment is activated before executing any script.
+
+### 2. Set Up Configuration: 
+   - Edit the **`application.json`** file to specify your dataset path and output directories.
+### 3. Make Script Executable: 
+   - If not already executable, run the following command to make it executable.
+```bash
+chmod +x run.sh
+```
+
 ## Project Working Process
-This project automates a data processing pipeline using a combination of data transformation, machine learning, and visualization components. The sequence diagram below outlines the overall workflow.
-![image](https://github.com/user-attachments/assets/31b0f75c-faf8-4062-a6df-be4100cede77)[^1]
-[^1]: Sequence Diagram created by Bart Barnard
+# Project Overview
 
-### Workflow Steps
+This project extracts compounds from PubMed using the **Tenwise API** ([Tenwise API, 2025](https://apimlqv2.tenwiseservice.nl/html/)), applies filtration to narrow down the list, uses **ChemBERTa** for finding natural compounds, and applies some criteria to select compounds that are natural and have antimicrobial properties. The diagram below outlines the overall workflow.
 
-1. **File Monitoring & Retrieval**:
-   - The **scheduler** continuously monitors the **input directory** for new files.
-   - When a new file is detected, the scheduler retrieves its contents and deletes the original file to ensure the process runs smoothly without redundancy.
 
-2. **Data Transformation**:
-   - The retrieved file contents are sent to the **Data Manager** (via the **`data_server.py`** Flask server).
-   - The Data Manager utilizes the **`data_prep.py`** script to apply necessary transformations, such as handling missing values and scaling.
-   - The transformed data is then sent back to the scheduler.
+![image](https://github.com/eshita53/Discovering-natural-compounds-for-paint-preservation-through-pubMed-mining/blob/main/src/workflow_diagram/workflow_diagram.png)[^1]
 
-3. **Model Prediction**:
-   - The scheduler forwards the transformed data to the **Model** component (handled by the **`model_server.py`** Flask server).
-   - The pre-trained model, which was initially trained and saved using **`model_train.py`**, makes predictions on the transformed data.
-   - These predictions are returned to the scheduler and merged with the original transformed data.
 
-4. **Data Storage & Cleanup**:
-   - The combined dataset (transformed data + predictions) is saved to the **output directory**.
-   - The scheduler also ensures the input file is deleted from the **input directory** to prevent reprocessing.
 
-5. **Visualization**:
-   - The merged data, along with sensor and algorithm names, is sent to the **Plotter** (via the **`plot_server.py`** Flask server).
-   - The Plotter uses the **`graph_plot.py`** script to generate a graph highlighting different machine statuses.
-   - The resulting graph image is returned to the scheduler and saved in the **image directory**.
-
-6. **Continuous Processing**:
-   - The scheduler then resumes monitoring the **input directory** for any new files, repeating the entire process seamlessly.
-
-### Key Components
-
-- **Data Preparation**:
-  - The **`data_main.py`** script initializes the dataset preparation process. It utilizes classes from **`data_prep.py`** to load and split the pump sensor dataset into training and testing subsets. The training dataset undergoes initial transformations to ensure the model is equipped to handle new data in production environments. The **`model_train.py`** script is used to train the model and save it for future predictions.
-
-- **Data Manager**:
-  - The **`data_server.py`** Flask server employs the preprocessing capabilities of **`data_prep.py`** to transform incoming file content, delivering the transformed data through a RESTful API.
-
-- **Model**:
-  - The **`model_server.py`** Flask server serves predictions generated by the pre-trained model. The model is trained using the training dataset and is persistent for future use.
-
-- **Plotter**:
-  - The **`plot_server.py`** Flask server creates visualizations based on sensor data using **`graph_plot.py`**. It generates images highlighting the different machine statuses and sends these images back to the scheduler.
-
-- **Scheduler**:
-  - The **`scheduler.py`** script automates the data processing pipeline, continuously monitoring for new data and executing tasks defined in **`task.py`** to manage the entire workflow.
 
 ## Running the Application
 
@@ -121,4 +110,9 @@ Run the following command to start the application: `./script.sh`
 ### Testing the Application
 - **Test Files**: Use the two split datasets (July and August) to test the application. Place one of these files in the **input directory** to test the system.
 - **Expected Outputs**: Processed data files will appear in the **output directory**, and corresponding images will be saved in the **image directory**.
+
+## References
+- **Tenwise API:** Tenwise Service. (2025). [Tenwise API](https://apimlqv2.tenwiseservice.nl/html/)
+- **PubMed:** National Library of Medicine. [PubMed](https://pubmed.ncbi.nlm.nih.gov/)
+
 
