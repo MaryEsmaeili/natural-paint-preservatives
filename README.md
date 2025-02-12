@@ -7,10 +7,6 @@ methods.
 ## Installation Instructions
 1. **Clone the Repository and Set Up Dependencies**: Follow the below steps  to clone the repository and set up the dependencies.
 
-### 1 Clone the Repository and Set Up Dependencies: 
-
-Follow these steps to set up the project on your system.
-
 #### Clone the repository:
 ```bash
 git clone https://github.com/eshita53/Discovering-natural-compounds-for-paint-preservation-through-pubMed-mining
