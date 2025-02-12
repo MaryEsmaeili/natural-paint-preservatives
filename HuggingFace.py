@@ -11,28 +11,10 @@ def get_json(file_name):
         file_data = json.load(file)
     return file_data
 
-def extract_single_csv_from_zip(zip_path: str, output_dir: str) -> str:
-
-    with zipfile.ZipFile(zip_path, 'r') as zip_ref:
-        # Filter out hidden/system files and select only CSV files
-        csv_files = [
-            f for f in zip_ref.namelist()
-            if f.endswith('.csv') and not f.startswith('__MACOSX/')
-        ]
-
-        if len(csv_files) != 1:
-            raise ValueError(
-                f"Expected exactly one CSV file in the ZIP, found: {csv_files}")
-
-        # Extract the valid CSV file
-        extracted_path = zip_ref.extract(csv_files[0], output_dir)
-        return os.path.abspath(extracted_path)
-
 # Load the dataset
 app_json = get_json('application.json')
 input_file = pd.read_csv(app_json('sugar_compound_filteration'))
-coconut_file = extract_single_csv_from_zip(app_json['coconut_database_file'], app_json['coconut_database_output_file'])
-
+coconut_file = app_json('coconut_csv_hugging_face')
 output_file =  app_json['natural_compound_output_file']
 
 # Load datasets

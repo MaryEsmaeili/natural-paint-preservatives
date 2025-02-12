@@ -28,7 +28,7 @@ for category, compounds in antimicrobial_compounds.items():
 df = pd.DataFrame(data)
 
 # Save the DataFrame to a CSV file
-output_file = "antimicrobial_compounds.csv"
+output_file = "data/antimicrobial_compounds.csv"
 df.to_csv(output_file, index=False)
 
 output_file
@@ -40,7 +40,7 @@ from rdkit.Chem import MolToSmiles
 import requests
 
 # Load the antimicrobial compounds CSV file
-input_file = "antimicrobial_compounds.csv"
+input_file = "data/antimicrobial_compounds.csv"
 df = pd.read_csv(input_file)
 
 # Function to fetch SMILES from PubChem using compound name
@@ -71,7 +71,7 @@ df["SMILES"] = df["Compound"].apply(fetch_smiles_from_pubchem)
 df["Standardized_SMILES"] = df["SMILES"].apply(lambda x: standardize_smiles(x) if pd.notnull(x) else None)
 
 # Save the updated DataFrame with SMILES to a new CSV file
-output_file = "antimicrobial_compounds_with_smiles.csv"
+output_file = "data/antimicrobial_compounds_with_smiles.csv"
 df.to_csv(output_file, index=False)
 
 print(f"Updated file saved with SMILES as {output_file}")

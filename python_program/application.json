@@ -22,10 +22,11 @@
     "pmid_clf": "data/pmid_clf.csv",
     "hazzardous_chem": "/Users/eshita-pc/Documents/finding_natural_preservation_for_paint/python_program/california_hazzard_assesment/PubChemAnnotations_California Office of Environmental Health Hazard Assessment (OEHHA)_heading=Record Description.json",
     "antifungal_agent": "/Users/eshita-pc/Documents/finding_natural_preservation_for_paint/python_program/Antifungal_agent_and_medicine_datasets/Antifungal_agent_and_known_medicine.xlsx",
-
+    "coconut_csv_hugging_face": "data/coconut.csv",
     "hazzardous_filtereation": "data/after_hazzard_chem_filteration.csv",
     "antifungal_filteration": "data/after_antifungal_agent_filteration.csv",
     "sugar_compound_filteration": "data/after_sugar_filtered_data.csv",
     "natural_compound_output_file": "data/natural_compounds.csv",
-    "functional_group": "data/with_functional_groups.csv"
+    "functional_group": "data/with_functional_groups.csv",
+    "merged_dataset": "data/merged_dataset.csv"
 }

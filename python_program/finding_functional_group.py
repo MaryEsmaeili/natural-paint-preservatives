@@ -259,8 +259,7 @@ def main():
     
     app_json = get_json('application.json')
 
-    output_file = app_json['functional_group']
-
+    output_file = app_json['sugar_compound_filteration']
     
     new_filtered_data = pd.read_csv(app_json('natural_compound_output_file'))
 

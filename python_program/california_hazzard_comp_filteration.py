@@ -14,8 +14,9 @@ def main():
     hazzard_file = app_json['hazzardous_chem']
     names = [entry["Name"].casefold() for entry in hazzard_file["Annotations"]["Annotation"]]  # case-insensitive matching
     new_filtered_data['hazzard_chem'] = new_filtered_data['Compound Name'].isin(names)
-    
-    new_filtered_data[new_filtered_data['hazzard_chem'] == False].to_csv('data/after_hazzard_chem_filteration.csv', index = False)
+    new_filtered_data = new_filtered_data[new_filtered_data['hazzard_chem'] == False]
+    new_filtered_data= new_filtered_data.drop(columns='hazzard_chem')
+    new_filtered_data.to_csv(app_json['hazzardous_filtereation'], index = False)
     
 if __name__=="__main__":
     main()
