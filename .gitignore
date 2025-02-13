@@ -38,8 +38,8 @@ data/
 prev_main.py
 check.py
 data_last/
-Antifungal_agent_and_medicine_datasets/
-california_hazzard_assesment/
+Antifungal_agent_and_medicine_datasets
+california_hazzard_assesment
 # PyInstaller
 #  Usually these files are written by a python script from a template
 #  before PyInstaller builds the exe, so as to inject date/other infos into it.
@@ -187,4 +187,5 @@ compounds_with_properties
 coconut
 smile.txt
 natural_compounds_with_properties.csv
-
+clustering_program/clustering.ipynb
+result_analysis.py

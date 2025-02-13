@@ -1,7 +1,7 @@
 #!/bin/bash
 python finding_compound.py 
 python add_compound_properties_pubchem.py
-python data_combining.py
+python data_filteration.py
 python sugar_list_scrap.py
 python california_hazzard_comp_filteration.py
 python antifungal_agent_finteration.py
