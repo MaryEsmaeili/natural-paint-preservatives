@@ -20,7 +20,33 @@ This repository contains a Snakemake workflow for clustering and visualizing che
 - **rule_graph.pdf** - Snakemake rule graph representation.
 - 
 ### Directories
-- **lustering_image/Butina/**  - Stores images of Butina clustering results for different fingerprint types.
+- **clustering_image/Butina/**  - Stores images of Butina clustering results for different fingerprint types.
 - **clustering_validation/** - Contains intra-cluster validation plots for different clustering algorithms.
 - **image/** - Stores UMAP plots visualizing clustering results.
 
+## Installation Instructions
+1. **Clone the Repository and Set Up Dependencies**: Follow [these instructions](https://github.com/eshita53/Discovering-natural-compounds-for-paint-preservation-through-pubMed-mining?tab=readme-ov-file#installation-instructions)) to clone the repository and set up the dependencies.
+2. **Set Up Configuration**:
+   - Edit the **`config.yaml`** file to specify the dataset path and other parameters.
+  
+## Rule graph of the workflow
+This is the rule graph of the  project. As the workflow include a lot of parameter, dag becomes so complex. That;s why showing this rule graph to easily understand the workflow
+![image](https://github.com/eshita53/Discovering-natural-compounds-for-paint-preservation-through-pubMed-mining/blob/main/src/clustering_program/rule.pdf)
+
+## Running the workflow
+To run the workflow with all the cores,use this command
+``` bash
+snakemake -s main.smk --cores all
+```
+## Visualizing the Workflow
+To generate the rule graph:
+``` bash
+snakemake -s main.smk --rulegraph | dot -Tpdf > rule_graph.pdf
+```
+To generate the DAG of the workflow:
+
+``` bash
+snakemake -s main.smk --dag | dot -Tpdf > dag.pdf
+```
+
+![image](https://github.com/eshita53/Discovering-natural-compounds-for-paint-preservation-through-pubMed-mining/blob/main/src/workflow_diagram/workflow_diagram.png)
