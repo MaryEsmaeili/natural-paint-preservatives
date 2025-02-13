@@ -31,7 +31,7 @@ This repository contains a Snakemake workflow for clustering and visualizing che
   
 ## Rule graph of the workflow
 The rule graph provides a clear representation of the project's workflow. Given the complexity of the DAG due to numerous parameters, the rule graph simplifies understanding by visualizing dependencies and execution order.
-![image](https://github.com/eshita53/Discovering-natural-compounds-for-paint-preservation-through-pubMed-mining/blob/main/src/clustering_program/src/clustering_program/rule_graph-1.png)
+![image]([src/clustering_program/src/clustering_program/rule_graph-1.png](https://github.com/eshita53/Discovering-natural-compounds-for-paint-preservation-through-pubMed-mining/blob/main/src/clustering_program/rule_graph-1.png))
 
 ## Running the workflow
 To run the workflow with all the cores,use this command
