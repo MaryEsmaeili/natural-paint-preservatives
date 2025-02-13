@@ -87,17 +87,6 @@ def main():
     plot_intra_cluster_similarity(intra_sim, args.output2)
     # save the cluster labels
     pd.DataFrame({'cluster': labels}).to_csv(args.output1, index = False)
-
-    #saving cluster_image
-    # compounds = processed_df['Canonical SMILES'].apply(Chem.MolFromSmiles)
-    # print(compounds)
-    # for cluster_id, cluster in enumerate(agglomerative_clustering.clusters_label):
-    #     molecules = [compounds[i] for i in cluster]
-    #     legends = [str(compounds[i]) for i in cluster]
-    #     # Generate and display the grid image for the cluster
-    #     img= Draw.MolsToGridImage(molecules, legends=legends, molsPerRow=5, returnPNG=False)
-    #     img.save(f"{directory}/{args.fingerprint_type}{cluster_id}.png")
-    
     
 if __name__==  '__main__':
     main()  

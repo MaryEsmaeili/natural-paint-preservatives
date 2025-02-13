@@ -13,8 +13,8 @@ def get_json(file_name):
 
 # Load the dataset
 app_json = get_json('application.json')
-input_file = pd.read_csv(app_json('sugar_compound_filteration'))
-coconut_file = app_json('coconut_csv_hugging_face')
+input_file = app_json['sugar_compound_filteration']
+coconut_file = app_json['coconut_csv_hugging_face']
 output_file =  app_json['natural_compound_output_file']
 
 # Load datasets

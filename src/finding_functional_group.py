@@ -259,9 +259,9 @@ def main():
     
     app_json = get_json('application.json')
 
-    output_file = app_json['sugar_compound_filteration']
+    output_file = app_json['functional_group']
     
-    new_filtered_data = pd.read_csv(app_json('natural_compound_output_file'))
+    new_filtered_data = pd.read_csv(app_json['sugar_compound_filteration'])
 
     new_filtered_data['Functional_Groups'] = new_filtered_data['Canonical SMILES'].apply(
         lambda x: find_functional_groups(

@@ -46,11 +46,6 @@ def main():
     
     # converted the the ExplicitBitVect objects to bit strings before saving
     processed_df['FingerPrint'] = processed_df['FingerPrint'].apply(lambda fp: fp.ToBitString())
-
-    
-    # processed_df.to_csv(snakemake.output.processed_df_n, index = False)
-    # fp_df.to_csv(snakemake.output.fingerprint_df_n, index = False)
-    # chem_prop_df.to_csv(snakemake.output.chem_prop_df_n, index = False)
     
     processed_df.to_csv(args.processed, index = False)
     fp_df.to_csv(args.fingerprint, index = False)

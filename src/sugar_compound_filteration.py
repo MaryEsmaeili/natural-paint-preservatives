@@ -9,10 +9,10 @@ def get_json(file_name):
 
 def main():
     app_json = get_json('application.json')
-    filtered_df= pd.read_csv(app_json('antifungal_filteration'))
+    filtered_df= pd.read_csv(app_json['antifungal_filteration'])
     
     #loading the suagr list
-    sugar_list_df = pd.read_csv(app_json('scraped_sugar_list'))
+    sugar_list_df = pd.read_csv(app_json['scraped_sugar_list'])
     
     filtered_df['sugar_compound'] = filtered_df['Compound Name'].isin(sugar_list_df['Sugar_based_Compound_list'])
 
