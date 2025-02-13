@@ -30,8 +30,8 @@ This repository contains a Snakemake workflow for clustering and visualizing che
    - Edit the **`config.yaml`** file to specify the dataset path and other parameters.
   
 ## Rule graph of the workflow
-This is the rule graph of the  project. As the workflow include a lot of parameter, dag becomes so complex. That;s why showing this rule graph to easily understand the workflow
-![image](https://github.com/eshita53/Discovering-natural-compounds-for-paint-preservation-through-pubMed-mining/blob/main/src/clustering_program/rule.pdf)
+The rule graph provides a clear representation of the project's workflow. Given the complexity of the DAG due to numerous parameters, the rule graph simplifies understanding by visualizing dependencies and execution order.
+![image](https://github.com/eshita53/Discovering-natural-compounds-for-paint-preservation-through-pubMed-mining/blob/main/src/clustering_program/src/clustering_program/rule_graph-1.png)
 
 ## Running the workflow
 To run the workflow with all the cores,use this command
@@ -49,4 +49,3 @@ To generate the DAG of the workflow:
 snakemake -s main.smk --dag | dot -Tpdf > dag.pdf
 ```
 
-![image](https://github.com/eshita53/Discovering-natural-compounds-for-paint-preservation-through-pubMed-mining/blob/main/src/workflow_diagram/workflow_diagram.png)
