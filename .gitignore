@@ -34,7 +34,7 @@ share/python-wheels/
 .installed.cfg
 *.egg
 MANIFEST
-data/
+data
 prev_main.py
 check.py
 data_last/
@@ -189,5 +189,5 @@ smile.txt
 natural_compounds_with_properties.csv
 clustering_program/clustering.ipynb
 result_analysis.py
-
+Master Thesis PROJECT PROPOSAL 2.pdf
 california
