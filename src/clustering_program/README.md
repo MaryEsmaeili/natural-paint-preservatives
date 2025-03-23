@@ -13,12 +13,10 @@ This repository contains a Snakemake workflow for clustering and visualizing che
 - **preprocessing_class.py** -  Handles preprocessing tasks such as generating different types of fingerprints, adding molecular descriptors, and other data transformations.
 - **process_file.py** -  Script that utilizes the Preprocessing class to process input files, generate molecular fingerprints, and calculate chemical properties.
 - **umap_visualization.py** - Generates visualizations of clustering results using UMAP with varying parameters to identify the best configuration for optimal clustering.
-
 ### Visualization & Documentation
 - **dag.pdf** - Directed Acyclic Graph representation of the workflow.
 - **dendogram.png** - Dendrogram visualization of Agglomerative clustering results.
 - **rule_graph.pdf** - Snakemake rule graph representation.
-- 
 ### Directories
 - **clustering_image/Butina/**  - Stores images of Butina clustering results for different fingerprint types.
 - **clustering_validation/** - Contains intra-cluster validation plots for different clustering algorithms.
