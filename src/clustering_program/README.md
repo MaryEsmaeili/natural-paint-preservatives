@@ -46,6 +46,6 @@ snakemake -s main.smk --rulegraph | dot -Tpdf > rule_graph.pdf
 To generate the DAG of the workflow:
 
 ``` bash
-snakemake -s main.smk --dag | dot -Tpdf > dag.pdf
+snakemake -s main.smk --dag | dot -Tpdf > images/dag.png
 ```
 
