@@ -5,6 +5,16 @@ natural antimicrobial preservatives in waterborne paints. This study presents a 
 approach to identify potential natural compounds for paint preservation using computational
 methods. 
 
+## My contribution
+
+This was a group project with Eshita ([eshita53](https://github.com/eshita53)) for paint preservation research. The original repository is Eshita's; this copy keeps the full shared history. Eshita built the PubMed/Tenwise mining, the filtering steps, the compound clustering workflow, and the final pipeline.
+
+My parts, as shown in the commit history (Oct 2024 to Jan 2025):
+
+- **PubChem enrichment.** I wrote the step that looks up each extracted compound in PubChem (PubChemPy and the PUG REST API), resolves synonyms, finds CAS numbers with checksum validation and retries, and collects molecular formula, weight, SMILES and other descriptors. Eshita later refactored it into `src/add_compound_properties_pubchem.py`.
+- **Natural-compound identification.** I proposed using ChemBERTa after reading the literature and wrote the first version of `HuggingFace.py`: RDKit SMILES standardisation, matching against the COCONUT natural-products database, and a ChemBERTa-based check. Eshita cleaned it up and integrated it into the pipeline.
+- **Early data preparation.** Building and cleaning the first compound lists with their chemical properties.
+
 ## Files and Directories
 ### Configuration Files
 - **`application.json`**: This key configuration file allows you to specify various settings, dataset path, and parameters for the pipeline, enabling customization of data processing, filtering, and storage. The configuration includes details such as:
@@ -74,12 +84,12 @@ Follow the below steps  to clone the repository and set up the dependencies.
 #### Clone the repository:
 Using the following command clone the repository.
 ```bash
-git clone https://github.com/eshita53/Discovering-natural-compounds-for-paint-preservation-through-pubMed-mining
+git clone https://github.com/MaryEsmaeili/natural-paint-preservatives
 ```
 #### Navigate to the project directory:
 Then go to the folder that contains the repository contents.
 ```bash
-cd Discovering-natural-compounds-for-paint-preservation-through-pubMed-mining
+cd natural-paint-preservatives
 ```
 #### Set up the environment (using Conda):
 The next step is to configure your environment. The Conda package manager is used in this tutorial. Please ensure that Conda or Miniconda are properly installed and configured on your system. Run the following command inside the folder to create the environment:
@@ -106,7 +116,7 @@ chmod +x run.sh
 This project extracts compounds from PubMed using the **Tenwise API** ([Tenwise API, 2025](https://apimlqv2.tenwiseservice.nl/html/)), applies filtration to narrow down the list, uses **ChemBERTa** for finding natural compounds, and applies some criteria to select compounds that are natural and have antimicrobial properties. The diagram below outlines the overall workflow.
 
 
-![image](https://github.com/eshita53/Discovering-natural-compounds-for-paint-preservation-through-pubMed-mining/blob/main/src/workflow_diagram/workflow_diagram.png)
+![image](https://github.com/MaryEsmaeili/natural-paint-preservatives/blob/main/src/workflow_diagram/workflow_diagram.png)
 
 
 
